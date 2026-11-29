@@ -5723,5 +5723,49 @@
     "reviews": [],
     "status": "observing",
     "nextReviewDate": "2026-12-05T00:15:22.286Z"
+  },
+  {
+    "keyword": "スタバ クッション",
+    "targetPath": "/products/2ba87b5d",
+    "actions": [
+      {
+        "keyword": "スタバ クッション",
+        "targetPath": "/products/2ba87b5d",
+        "runId": "2026-11-29",
+        "needs": "People searching for this cushion need to distinguish a cushion cover and check color, size and closure against their own cushion or zabuton. Demand volume and brand authenticity are not inferred.",
+        "gap": "Saved 28-day GSC exact query/page: 1 impression, 0 clicks, average position 11. Current product page confirms a black cover, approximately 55 x 59 cm, with zipper. Investigated upper web search results from Rakuten seller, Rakuma and Mercari, which mix filled cushions and other types. Also checked a different official Starbucks item; its attributes are not transferred. Search order is approximate, not GSC ranking. Existing search description begins with greeting/shipping text and buries specifications. Registered the exact query/path and fetched exact 7-day baseline for Nov 19-25: 1 impression, 0 clicks, position 11 before editing.",
+        "done": "Updated only this product UUID meta description and linked OG/Twitter/Product description to lead with black, approximately 55 x 59 cm, zipper and cushion/zabuton cover. Suggest checking photos and existing cushion dimensions; direct color/quantity questions to existing comments. Added no material, filling, authenticity, reviews or shipping guarantees. Build and 12 SEO tests passed; history verified append-only. Production HTTP200 and exact description/Product JSON-LD match; title/canonical/robots and other JSON-LD unchanged; metadata for 18 observing pages unchanged.",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/2ba87b5d",
+          "https://item.rakuten.co.jp/amaxshop/c/0000000289/",
+          "https://menu.starbucks.co.jp/4524785640696"
+        ],
+        "deployedAt": "2026-11-29T00:14:49.591Z",
+        "deploymentEvidence": "Commit 3a47d0ba7282724cfb1a0c92373873676b91e199 pushed to origin/main using existing Git workflow. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/46205361424 completed successfully. Production https://www.felikko.com/products/2ba87b5d returned HTTP200 with exact new description and matching Product JSON-LD at 2026-11-29T00:14:49.591Z. Title/canonical/robots and other JSON-LD unchanged; 18 observing pages metadata unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-11-29",
+        "rankAtAction": 11,
+        "baseline": {
+          "keyword": "スタバ クッション",
+          "targetPath": "/products/2ba87b5d",
+          "rank": 11,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-19",
+          "endDate": "2026-11-25"
+        }
+      }
+    ],
+    "reviews": [],
+    "status": "observing",
+    "nextReviewDate": "2026-12-06T00:14:49.591Z"
   }
 ]
