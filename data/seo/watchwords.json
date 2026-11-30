@@ -111,5 +111,11 @@
     "targetPath": "/products/2ba87b5d",
     "priority": "normal",
     "basis": "Saved 28-day GSC exact query/page: 1 impression, 0 clicks, average position 11. Current product page confirms a black cover, approximately 55 x 59 cm, with zipper. Investigated upper web search results from Rakuten seller, Rakuma and Mercari, which mix filled cushions and other types. Also checked a different official Starbucks item; its attributes are not transferred. Search order is approximate, not GSC ranking. Existing search description begins with greeting/shipping text and buries specifications. Registered the exact query/path and fetched exact 7-day baseline for Nov 19-25: 1 impression, 0 clicks, position 11 before editing. Primary product: https://www.felikko.com/products/2ba87b5d ; search-result seller: https://item.rakuten.co.jp/amaxshop/c/0000000289/ ; other official item: https://menu.starbucks.co.jp/4524785640696 ."
+  },
+  {
+    "keyword": "スタバ ランチョンマット",
+    "targetPath": "/products/1d15bd1c",
+    "priority": "normal",
+    "basis": "2026-11-30 saved GSC 28-day query/page discovery: 1 impression, 0 clicks, position 16. Primary current listing https://www.felikko.com/products/1d15bd1c confirms green, approximately 30 x 45 cm, mat with no plates/cups included. Upper web results inspected: official https://menu.starbucks.co.jp/4524785640658 and seller https://item.fril.jp/402f2b4d76c49b0dbb4d34e0dec54e1f show distinct sizes and set contents. Search order is approximate, not measured Google ranking. Existing search description leads with greeting/shipping and omits green and exclusion of tableware. Clarify only verified listing facts; do not transfer other products material, dimensions, set contents, reviews or authenticity. Fetch exact seven-day baseline after registration and before editing."
   }
 ]

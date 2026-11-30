@@ -5932,5 +5932,49 @@
     "reviews": [],
     "status": "observing",
     "nextReviewDate": "2026-12-06T00:14:49.591Z"
+  },
+  {
+    "keyword": "スタバ ランチョンマット",
+    "targetPath": "/products/1d15bd1c",
+    "actions": [
+      {
+        "keyword": "スタバ ランチョンマット",
+        "targetPath": "/products/1d15bd1c",
+        "runId": "2026-11-30",
+        "needs": "People searching for this placemat need to compare its color, dimensions and included items against their table and tableware. GSC recorded only one query impression; no demand volume or brand authenticity is inferred.",
+        "gap": "Saved 28-day exact query/page GSC: 1 impression, 0 clicks, average position 16. Primary live listing confirms green and approximately 30 x 45 cm and says plates/cups are excluded. Investigated current upper search results including official Starbucks holiday mat (different 40 x 25 cm two-piece item) and seller Rakuma listing (different novelty two-piece item); these primary pages show that size and contents help distinguish products. Search order is approximate, not measured Google ranking. Existing target search description leads with greeting/shipping and omits green and tableware exclusion. Registered exact keyword/path then fetched exact seven-day baseline Nov 20-26, 1 impression, 0 clicks, position 16 before editing. Other items specifications were not transferred.",
+        "done": "Updated only the target product UUID meta description and linked OG/Twitter/Product description to lead with green and approximately 30 x 45 cm, specify that plates/cups are excluded, suggest comparing table/tableware dimensions and direct color/quantity questions to existing comments. No material, authenticity, demand, reviews or shipping promises added. Astro build, 12 SEO management tests and diff checks passed; GSC prior observations verified unchanged with one snapshot appended. Production HTTP200 and exact new description/Product JSON-LD verified; title/canonical/robots and other metadata/JSON-LD unchanged; all 19 observing/achieved page metadata unchanged.",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/1d15bd1c",
+          "https://menu.starbucks.co.jp/4524785640658",
+          "https://item.fril.jp/402f2b4d76c49b0dbb4d34e0dec54e1f"
+        ],
+        "deployedAt": "2026-11-30T00:16:38.346Z",
+        "deploymentEvidence": "Commit 2a79adaa025a33e6ababee758db7fc2609a7796f pushed to origin/main using existing Git workflow. https://github.com/arturirey3-glitch/free-market/actions/runs/46327755282 completed successfully. Production https://www.felikko.com/products/1d15bd1c HTTP200 and exact description/Product JSON-LD verified at 2026-11-30T00:16:38.346Z. Exact description and Product JSON-LD match; title/canonical/robots and all other metadata/JSON-LD unchanged; all observing/achieved page metadata unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-11-30",
+        "rankAtAction": 16,
+        "baseline": {
+          "keyword": "スタバ ランチョンマット",
+          "targetPath": "/products/1d15bd1c",
+          "rank": 16,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-20",
+          "endDate": "2026-11-26"
+        }
+      }
+    ],
+    "reviews": [],
+    "status": "observing",
+    "nextReviewDate": "2026-12-07T00:16:38.346Z"
   }
 ]
