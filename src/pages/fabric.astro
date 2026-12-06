@@ -94,12 +94,12 @@ const IDEAS = [
           <span class="fb-tag">新品・未使用の生地をカット</span>
           <span class="fb-tag">たたんで発送</span>
         </div>
-        <ul class="fb-list">
-          <li>柄の出方は、カットする位置によって1枚ごとに少し変わります。</li>
-          <li>たたんでお送りするため、折りじわがつきます。アイロンで伸ばしてお使いください。</li>
-          <li>2枚以上をつなげた長さ（100cm・150cm など）をご希望の方は、LINEでご相談ください。</li>
-          <li>当店はブランドの公式ストアではありません。</li>
-        </ul>
+        <div class="fb-rows">
+          <div class="fb-row"><span class="fb-lb">柄</span><span>1枚ごとに少し変わります</span></div>
+          <div class="fb-row"><span class="fb-lb">折りじわ</span><span>アイロンで伸ばせます</span></div>
+          <div class="fb-row"><span class="fb-lb">長さの相談</span><span>100cm・150cm は <a href={LINE_URL} target="_blank" rel="noopener">LINE</a> へ</span></div>
+          <div class="fb-row"><span class="fb-lb gray">ご注意</span><span>ブランドの公式ストアではありません</span></div>
+        </div>
       </section>
 
       <div class="fb-footer">
@@ -146,7 +146,11 @@ const IDEAS = [
     .fb-note { margin:10px 0 0; font-size:12px; color:var(--text-placeholder); }
     .fb-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
     .fb-tag { border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; color:var(--text-secondary); background:#fff; }
-    .fb-list { margin:0; padding-left:1.2em; font-size:13px; line-height:1.9; color:var(--text-secondary); }
+    .fb-rows { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px 14px; }
+    .fb-row { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-secondary); }
+    .fb-lb { flex:none; min-width:84px; text-align:center; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:700; background:var(--primary-light); color:var(--primary-hover); }
+    .fb-lb.gray { background:var(--bg-secondary); color:var(--text-secondary); }
+    .fb-row a { color:var(--primary); font-weight:700; }
     .fb-footer { display:flex; flex-direction:column; align-items:center; gap:12px; padding-top:22px; padding-bottom:26px; background:var(--bg-secondary); }
     .fb-btn { display:inline-block; width:100%; max-width:320px; text-align:center; font-size:15px; font-weight:700; padding:13px 16px; border-radius:10px; background:var(--primary); color:#fff; text-decoration:none; }
     .fb-btn:hover { background:var(--primary-hover); }
