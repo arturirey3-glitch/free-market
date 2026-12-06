@@ -12,6 +12,7 @@ export const GET: APIRoute = async () => {
     { url: '/products', priority: '0.9', changefreq: 'daily' },
     // 末尾スラッシュ必須（スラッシュなしは308リダイレクトになるため）
     { url: '/about/', priority: '0.5', changefreq: 'monthly' },
+    { url: '/fabric', priority: '0.8', changefreq: 'weekly' },
     { url: '/contact', priority: '0.4', changefreq: 'monthly' },
     { url: '/privacy/', priority: '0.3', changefreq: 'yearly' },
     { url: '/law/', priority: '0.3', changefreq: 'yearly' },

@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { createSupabaseServer } from '../lib/supabaseServer';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const LINE_URL = 'https://lin.ee/t47Nzid';
+const desc = 'felikkoのリネン生地カット売り。幅145cm×50cmから、クッションカバー・ファブリックパネル・ランチョンマットにちょうどいいサイズでお届けします。即購入OK・送料込み。';
+
+// 商品名に「生地」が入っている公開中の商品を、そのまま並べる（登録すれば自動で増える）
+let fabrics: any[] = [];
+try {
+  const supabase = createSupabaseServer();
+  const { data } = await supabase
+    .from('products')
+    .select('id,title,price,category,thumbnail_url,is_pickup,profiles:owner_id(display_name,avatar_url),trial_enabled,trial_days,is_subscription')
+    .eq('status', 'published')
+    .ilike('title', '%生地%')
+    .order('sort_order', { ascending: true, nullsFirst: false })
+    .order('created_at', { ascending: false })
+    .limit(60);
+  fabrics = data ?? [];
+} catch {}
+
+// 手元の確認用（本番では出ない）：生地の商品がまだ無いときの見本
+const demo = import.meta.env.DEV && fabrics.length === 0
+  ? ['Pieni Siirtolapuutarha リネン 生地 145×50cm', 'PUUTARHURIN PARHAAT リネン 生地 145×50cm', 'ピンク リネン 生地 145×50cm', 'ブルー リネン 生地 145×50cm']
+  : [];
+
+const IDEAS = [
+  { icon: '🛋️', name: 'クッションカバー', note: '45×45cm が1枚分' },
+  { icon: '🖼️', name: 'ファブリックパネル', note: '30×30cm なら2〜3枚' },
+  { icon: '🍽️', name: 'ランチョンマット', note: '30×45cm が2〜3枚' },
+  { icon: '👜', name: '巾着・ポーチ', note: '小物なら4つ以上' },
+  { icon: '☕', name: 'ティーマット・コースター', note: 'はぎれまで使えます' },
+];
+---
+<BaseLayout title="リネン生地 カット売り（145×50cm）| felikko" description={desc}>
+  <div class="fb-wrap">
+    <div class="fb-card">
+
+      <div class="fb-hero">
+        <div class="fb-badges">
+          <span class="fb-badge">50cmからカット売り</span>
+          <span class="fb-badge outline">即購入OK・送料込み</span>
+        </div>
+        <h1 class="fb-h1">リネン生地 カット売り</h1>
+        <p class="fb-lead">幅145cm × 長さ50cm。<b>クッションカバーやファブリックパネルにちょうどいいサイズ</b>でお届けします。<br />「少しだけ欲しい」「まずは1枚で試したい」方にぴったりです。</p>
+      </div>
+
+      <div class="fb-steps">
+        <div class="fb-step"><span class="fb-step-n">①</span><span><b>柄をえらぶ</b><br /><small>下の一覧からお好きな柄を</small></span></div>
+        <div class="fb-step"><span class="fb-step-n">②</span><span><b>そのまま購入</b><br /><small>カードで決済・送料込み</small></span></div>
+        <div class="fb-step"><span class="fb-step-n">③</span><span><b>カットしてお届け</b><br /><small>たたんで発送します</small></span></div>
+      </div>
+
+      <section class="fb-sec">
+        <div class="fb-title-row"><span class="fb-section-title">生地の一覧</span><small>タップすると商品ページが開きます</small></div>
+        {fabrics.length > 0 ? (
+          <div class="fb-grid">
+            {fabrics.map((p) => <ProductCard product={p} />)}
+          </div>
+        ) : demo.length > 0 ? (
+          <div class="fb-grid">
+            {demo.map((name, i) => (
+              <div class="fb-demo">
+                <div class={`fb-demo-img c${i % 4}`}>見本</div>
+                <div class="fb-demo-meta"><p>{name}</p><b>￥1,699</b></div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="fb-empty">ただいま準備中です。入荷しましたら、こちらに並びます。</p>
+        )}
+      </section>
+
+      <section class="fb-sec">
+        <div class="fb-title-row"><span class="fb-section-title">50cmで作れるもの</span></div>
+        <div class="fb-ideas">
+          {IDEAS.map((x) => (
+            <div class="fb-idea"><span class="fb-idea-i">{x.icon}</span><b>{x.name}</b><small>{x.note}</small></div>
+          ))}
+        </div>
+        <p class="fb-note">※ 作れる数は目安です。柄の向きや縫いしろの取り方で変わります。</p>
+      </section>
+
+      <section class="fb-sec">
+        <div class="fb-title-row"><span class="fb-section-title">サイズ・お届けについて</span></div>
+        <div class="fb-tags">
+          <span class="fb-tag">幅 約145cm × 長さ 約50cm</span>
+          <span class="fb-tag">リネン（麻）</span>
+          <span class="fb-tag">新品・未使用の生地をカット</span>
+          <span class="fb-tag">たたんで発送</span>
+        </div>
+        <ul class="fb-list">
+          <li>柄の出方は、カットする位置によって1枚ごとに少し変わります。</li>
+          <li>たたんでお送りするため、折りじわがつきます。アイロンで伸ばしてお使いください。</li>
+          <li>2枚以上をつなげた長さ（100cm・150cm など）をご希望の方は、LINEでご相談ください。</li>
+          <li>当店はブランドの公式ストアではありません。</li>
+        </ul>
+      </section>
+
+      <div class="fb-footer">
+        <a class="fb-btn" href="/products?q=生地">生地をすべて見る</a>
+        <a class="fb-line" href={LINE_URL} target="_blank" rel="noopener">長さの相談・まとめ買いはLINEで</a>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .fb-wrap { display:flex; flex-direction:column; align-items:center; padding: clamp(12px,4vw,32px) clamp(8px,3vw,24px) 64px; background: var(--bg-secondary); }
+    .fb-card { width:100%; max-width:860px; background:#fff; border-radius:14px; border:1px solid var(--border-light); box-shadow:0 12px 40px -12px rgba(15,23,42,.12); overflow:hidden; }
+    .fb-hero, .fb-steps, .fb-sec, .fb-footer { padding-left: clamp(16px,4vw,32px); padding-right: clamp(16px,4vw,32px); }
+    .fb-hero { padding-top:32px; padding-bottom:24px; border-bottom:1px solid var(--border-light); background: linear-gradient(180deg, var(--primary-light) 0%, #fff 100%); }
+    .fb-badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .fb-badge { border-radius:999px; background:var(--primary); color:#fff; font-size:12px; font-weight:700; padding:4px 12px; }
+    .fb-badge.outline { background:var(--primary-light); border:1px solid var(--primary); color:var(--primary-hover); padding:3px 12px; }
+    .fb-h1 { margin:0 0 10px; font-size:26px; font-weight:700; }
+    .fb-lead { margin:0; font-size:14px; line-height:1.8; color:var(--text-secondary); }
+    .fb-lead b { color:var(--text-primary); }
+    .fb-steps { display:flex; flex-wrap:wrap; gap:12px 8px; padding-top:20px; padding-bottom:20px; border-bottom:1px solid var(--border-light); background:var(--bg-secondary); }
+    .fb-step { flex:1 1 180px; display:flex; align-items:flex-start; gap:10px; }
+    .fb-step-n { flex:none; font-size:22px; line-height:1.2; font-weight:700; color:var(--primary); }
+    .fb-step span { font-size:13px; line-height:1.5; }
+    .fb-step small { color:var(--text-placeholder); font-size:12px; }
+    .fb-sec { padding-top:28px; padding-bottom:24px; border-bottom:1px solid var(--border-light); }
+    .fb-section-title { position:relative; padding-left:12px; font-size:15px; font-weight:700; }
+    .fb-section-title::before { content:""; position:absolute; left:0; top:3px; width:4px; height:15px; border-radius:2px; background:var(--primary); }
+    .fb-title-row { display:flex; align-items:baseline; gap:10px; margin:0 0 16px; }
+    .fb-title-row small { font-size:12px; color:var(--text-placeholder); }
+    .fb-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
+    .fb-empty { margin:0; padding:28px 12px; text-align:center; font-size:14px; color:var(--text-secondary); background:var(--bg-secondary); border-radius:10px; }
+    .fb-demo { border:1px solid var(--border-light); border-radius:10px; overflow:hidden; background:#fff; }
+    .fb-demo-img { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+    .fb-demo-img.c0 { background:#d9a441; } .fb-demo-img.c1 { background:#4f8a5b; } .fb-demo-img.c2 { background:#e58aa6; } .fb-demo-img.c3 { background:#4a78b5; }
+    .fb-demo-meta { padding:9px 11px 11px; }
+    .fb-demo-meta p { margin:0 0 4px; font-size:12px; font-weight:600; line-height:1.4; }
+    .fb-demo-meta b { font-size:14px; }
+    .fb-ideas { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; }
+    .fb-idea { display:flex; flex-direction:column; align-items:center; gap:4px; padding:16px 10px; border:1px solid var(--border-light); border-radius:12px; text-align:center; }
+    .fb-idea-i { font-size:26px; line-height:1; }
+    .fb-idea b { font-size:13px; }
+    .fb-idea small { font-size:12px; color:var(--text-placeholder); }
+    .fb-note { margin:10px 0 0; font-size:12px; color:var(--text-placeholder); }
+    .fb-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .fb-tag { border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; color:var(--text-secondary); background:#fff; }
+    .fb-list { margin:0; padding-left:1.2em; font-size:13px; line-height:1.9; color:var(--text-secondary); }
+    .fb-footer { display:flex; flex-direction:column; align-items:center; gap:12px; padding-top:22px; padding-bottom:26px; background:var(--bg-secondary); }
+    .fb-btn { display:inline-block; width:100%; max-width:320px; text-align:center; font-size:15px; font-weight:700; padding:13px 16px; border-radius:10px; background:var(--primary); color:#fff; text-decoration:none; }
+    .fb-btn:hover { background:var(--primary-hover); }
+    .fb-line { font-size:13px; font-weight:600; color:var(--primary); }
+  </style>
+</BaseLayout>
