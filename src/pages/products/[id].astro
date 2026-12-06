@@ -119,6 +119,7 @@ const showChiikawaToiletSetMeta = product.id === 'b54300e0-27a7-4ef1-ae84-419e5d
 const showBlack120MatMeta = product.id === '8aef1fee-88e2-480f-bf2c-2f0626762200';
 const showBlackZabutonCoverMeta = product.id === '2ba87b5d-2e77-4f6d-8f44-698689634cdb';
 const showGreenPlacematMeta = product.id === '1d15bd1c-7934-4586-9d24-552bc41e2108';
+const showDeadpoolBackpackMeta = product.id.slice(0, 8) === '8801b02e';
 const ogDescription = showBlackRingGuide
   ? 'ブラックの貼り付け式スマホリング。指を通してスマートフォンを持つときの補助に、角度を変えて動画視聴用のスタンドにも使えます。取り付け方法・使い方・商品の状態を確認して購入できます。'
   : showBlackToiletMatGuide
@@ -153,6 +154,8 @@ const ogDescription = showBlackRingGuide
   ? 'ブラックのクッション・座布団カバー。サイズは約55×59cm、ファスナー付きです。商品写真で柄を確認し、お手持ちのクッション・座布団の寸法と合わせてご検討ください。色や枚数については、商品へのコメント欄からご相談いただけます。'
   : showGreenPlacematMeta
   ? 'グリーンのランチョンマット、サイズは約30×45cmです。商品写真で柄と色を確認し、お使いのテーブルや食器の寸法と合わせてご検討ください。お皿やカップは付属しません。色・枚数については、商品へのコメント欄からご相談いただけます。'
+  : showDeadpoolBackpackMeta
+  ? 'デッドプールのリュック、財布付きです。サイズは底面約20×36cm、高さ約46cm、重量0.8kg。素材はポリエステル75％・PU25％。商品写真と寸法をご確認ください。海外製品のため縫製や糸の始末が荒く、ほつれがある場合があります。'
   : ogBaseDescription.slice(0, 120);
 // note・X・LINE のカード用。¥999 は実際の価格なので変えない。
 // 変えるのは見出しと説明文だけで、検索用の <title> / meta description は
