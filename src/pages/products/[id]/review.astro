@@ -170,8 +170,6 @@ const RATING_LABELS: Record<number, string> = { 1: '悪い', 2: 'やや悪い', 
   </main>
 
   <script>
-  import { supabase } from '../../../lib/supabaseClient';
-
   const form = document.getElementById('review-form') as HTMLFormElement | null;
   if (!form) { /* not shown (invalid token etc.) */ }
   else {
@@ -241,32 +239,14 @@ const RATING_LABELS: Record<number, string> = { 1: '悪い', 2: 'やや悪い', 
       formMessage.textContent = '';
 
       try {
-        // アバター画像アップロード
-        let avatarUrl: string | null = null;
-        const avatarFile = avatarInput.files?.[0];
-        if (avatarFile) {
-          const ext = avatarFile.name.split('.').pop() || 'jpg';
-          const path = `reviews/${productId}/${token}.${ext}`;
-          const { error: uploadErr } = await supabase.storage
-            .from('product-images').upload(path, avatarFile, { upsert: true });
-          if (!uploadErr) {
-            const { data: urlData } = supabase.storage.from('product-images').getPublicUrl(path);
-            avatarUrl = urlData.publicUrl;
-          }
-        }
-
+        // サーバー側でトークンを確かめてから書き込む（ブラウザから直接は書けない）
         const fd = new FormData(form);
-        const { error } = await supabase.from('reviews').insert({
-          product_id: productId,
-          rating: Number(ratingInput.value),
-          reviewer_name: String(fd.get('reviewer_name') ?? ''),
-          body: String(fd.get('body') ?? ''),
-          reviewer_avatar_url: avatarUrl,
-        });
-
-        if (error) throw new Error(error.message);
-
-        await supabase.from('review_tokens').update({ used: true }).eq('token', token);
+        fd.set('token', token);
+        fd.set('product_id', productId);
+        fd.set('rating', ratingInput.value);
+        const res = await fetch('/api/reviews/submit', { method: 'POST', body: fd });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || '投稿に失敗しました');
 
         formMessage.textContent = 'レビューを投稿しました。ありがとうございます！';
         formMessage.style.color = '#16a34a';
