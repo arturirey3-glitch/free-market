@@ -93,8 +93,22 @@ export async function measure(repo,options={},request) {
     if(u.origin!==config.targetOrigin)throw new Error('GSC returned a different page host');
     return metric(row,null,u.pathname+u.search);
   });
+  // Column (reading pages) effect tracking, added 2026-12-12:
+  // - queryCount: how many distinct search queries showed the site (anonymized queries are not counted).
+  // - generativeAi: impressions/clicks inside Google's AI answers (scope=generativeAi, no position).
+  //   null means the request failed or is unsupported; it never means zero.
+  const queryCount=new Set(discovery.filter(d=>d.impressions>0).map(d=>d.keyword)).size;
+  let generativeAi=null;
+  try {
+    const ai=await request({...base,scope:'generativeAi',dimensions:[],rowLimit:1});
+    const r=ai.rows?.[0];
+    const impressions=r?.impressions??0,clicks=r?.clicks??0;
+    if(Number.isFinite(impressions)&&Number.isFinite(clicks)&&impressions>=0&&clicks>=0)generativeAi={impressions,clicks};
+  } catch {}
+  const columnPages=pageObservations.filter(p=>p.targetPath==='/column'||p.targetPath.startsWith('/column/'))
+    .reduce((t,p)=>({pages:t.pages+1,impressions:t.impressions+p.impressions,clicks:t.clicks+p.clicks}),{pages:0,impressions:0,clicks:0});
   return {measuredAt:(options.now||new Date()).toISOString(),source:'gsc',days,...dates,scope,
-    finalized:true,availableDates,totals:metric(total.rows?.[0],null,null),discoveryCapped:capped,discoveryIsExhaustive:false,observations,discovery,pageObservations};
+    finalized:true,availableDates,totals:metric(total.rows?.[0],null,null),queryCount,generativeAi,columnPages,discoveryCapped:capped,discoveryIsExhaustive:false,observations,discovery,pageObservations};
 }
 export async function main(argv=process.argv.slice(2)) {
   const a=args(argv),repo=path.resolve(a.repo||'.');
