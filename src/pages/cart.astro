@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = false;
+---
+<BaseLayout title="カート | felikko" description="カートに入れた商品をまとめて購入できます。" ogUrl="https://www.felikko.com/cart" noindex>
+  <div class="ct-wrap">
+    <div class="ct-card">
+      <h1 class="ct-h1">カート</h1>
+
+      <div id="ct-loading" class="ct-msg">読み込み中...</div>
+
+      <div id="ct-empty" class="ct-msg hidden">
+        <p>カートに商品がありません。</p>
+        <a class="ct-btn" href="/products">商品を見る</a>
+      </div>
+
+      <div id="ct-body" class="hidden">
+        <ul id="ct-list" class="ct-list"></ul>
+
+        <div class="ct-total">
+          <span>合計（<span id="ct-count">0</span>点・税込・送料込み）</span>
+          <strong id="ct-sum">¥0</strong>
+        </div>
+        <p id="ct-warn" class="ct-warn hidden"></p>
+
+        <h2 class="ct-h2">お届け先情報</h2>
+        <form id="ship-form" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <input name="last_name" placeholder="お名前（姓）" required autocomplete="family-name" class="input-field" />
+              <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）鈴木</p>
+            </div>
+            <div>
+              <input name="first_name" placeholder="お名前（名）" required autocomplete="given-name" class="input-field" />
+              <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）太郎</p>
+            </div>
+          </div>
+          <div>
+            <input name="postal_code" placeholder="郵便番号" required inputmode="numeric" maxlength="8" autocomplete="postal-code" class="input-field" />
+            <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）1066237</p>
+          </div>
+          <div>
+            <select name="prefecture" required class="input-field">
+          <option value="">都道府県を選択してください</option><option value="北海道">北海道</option><option value="青森県">青森県</option><option value="岩手県">岩手県</option><option value="宮城県">宮城県</option><option value="秋田県">秋田県</option><option value="山形県">山形県</option><option value="福島県">福島県</option><option value="茨城県">茨城県</option><option value="栃木県">栃木県</option><option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option><option value="千葉県">千葉県</option><option value="東京都">東京都</option><option value="神奈川県">神奈川県</option><option value="新潟県">新潟県</option><option value="富山県">富山県</option><option value="石川県">石川県</option><option value="福井県">福井県</option><option value="山梨県">山梨県</option><option value="長野県">長野県</option><option value="岐阜県">岐阜県</option><option value="静岡県">静岡県</option><option value="愛知県">愛知県</option><option value="三重県">三重県</option><option value="滋賀県">滋賀県</option><option value="京都府">京都府</option><option value="大阪府">大阪府</option><option value="兵庫県">兵庫県</option><option value="奈良県">奈良県</option><option value="和歌山県">和歌山県</option><option value="鳥取県">鳥取県</option><option value="島根県">島根県</option><option value="岡山県">岡山県</option><option value="広島県">広島県</option><option value="山口県">山口県</option><option value="徳島県">徳島県</option><option value="香川県">香川県</option><option value="愛媛県">愛媛県</option><option value="高知県">高知県</option><option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option><option value="長崎県">長崎県</option><option value="熊本県">熊本県</option><option value="大分県">大分県</option><option value="宮崎県">宮崎県</option><option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option>
+            </select>
+          </div>
+          <div>
+            <input name="city" placeholder="市区町村" required autocomplete="address-level2" class="input-field" />
+            <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）港区六本木</p>
+          </div>
+          <div>
+            <input name="line1" placeholder="番地・建物名・部屋番号" required autocomplete="address-line1" class="input-field" />
+            <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）3丁目2-1 六本木グランドハイツ307号室</p>
+          </div>
+          <div>
+            <input name="phone" placeholder="電話番号" required type="tel" inputmode="tel" autocomplete="tel" class="input-field" />
+            <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）09012345678</p>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)]">次の画面でお支払い方法を入力します。</p>
+          <p id="ship-error" class="hidden text-sm text-[var(--danger)]"></p>
+          <button type="submit" id="ship-submit" class="inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--primary)] text-[15px] font-bold text-white transition-colors hover:bg-[var(--primary-hover)] disabled:opacity-60">まとめてお支払いへ進む</button>
+        </form>
+        <a class="ct-more" href="/products">ほかの商品も見る</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="ct-success" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl text-center">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 class="text-xl font-bold text-stone-900">ご購入ありがとうございました！</h2>
+      <p class="mt-3 text-sm text-stone-500 leading-relaxed">
+        注文確認メールをお送りしました。<br/>
+        配送状況を知りたい場合は、<br/>
+        LINEにてお問い合わせください。
+      </p>
+      <a href="https://lin.ee/t47Nzid" class="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#06c755] px-6 py-3 text-sm font-bold text-white hover:opacity-90">LINEで問い合わせる</a>
+      <a href="/products" class="mt-3 block w-full rounded-full border border-stone-200 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-50">商品一覧へ</a>
+    </div>
+  </div>
+
+  <script>
+    import { readCart, setQty, removeFromCart, clearCart } from '../lib/cartClient';
+
+    type Item = { id: string; shortId: string; title: string; price: number; thumbnailUrl: string | null; maxQty: number; available: boolean; reason: string };
+    const $ = (id: string) => document.getElementById(id)!;
+    const yen = (n: number) => `¥${n.toLocaleString('ja-JP')}`;
+    let items: Item[] = [];
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('checkout') === 'success') {
+      // 支払いが済んだのでカートを空にする
+      clearCart();
+      $('ct-success').classList.remove('hidden');
+      $('ct-success').classList.add('flex');
+      history.replaceState(null, '', location.pathname);
+    } else if (params.get('checkout')) {
+      history.replaceState(null, '', location.pathname);
+    }
+
+    const show = (which: 'loading' | 'empty' | 'body') => {
+      $('ct-loading').classList.toggle('hidden', which !== 'loading');
+      $('ct-empty').classList.toggle('hidden', which !== 'empty');
+      $('ct-body').classList.toggle('hidden', which !== 'body');
+    };
+
+    const render = () => {
+      const cart = readCart();
+      const rows = cart.map((e) => ({ e, it: items.find((i) => i.id === e.id) })).filter((r) => r.it) as { e: { id: string; qty: number }; it: Item }[];
+      if (rows.length === 0) return show('empty');
+      const list = $('ct-list');
+      list.textContent = '';
+      let sum = 0, count = 0, blocked = false;
+      for (const { e, it } of rows) {
+        const qty = it.available ? Math.min(e.qty, it.maxQty) : e.qty;
+        if (it.available && qty !== e.qty) setQtyQuiet(e.id, qty);
+        if (it.available) { sum += it.price * qty; count += qty; } else blocked = true;
+
+        const li = document.createElement('li');
+        li.className = 'ct-item' + (it.available ? '' : ' is-off');
+        const a = document.createElement('a');
+        a.href = `/products/${it.shortId}`;
+        a.className = 'ct-thumb';
+        if (it.thumbnailUrl) { const img = document.createElement('img'); img.src = it.thumbnailUrl; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
+        const main = document.createElement('div');
+        main.className = 'ct-main';
+        const t = document.createElement('a'); t.href = `/products/${it.shortId}`; t.className = 'ct-title'; t.textContent = it.title;
+        main.appendChild(t);
+        if (it.available) {
+          const p = document.createElement('p'); p.className = 'ct-price'; p.textContent = yen(it.price);
+          main.appendChild(p);
+          const ctl = document.createElement('div'); ctl.className = 'ct-ctl';
+          const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', '数量を減らす'); minus.disabled = qty <= 1;
+          const num = document.createElement('span'); num.className = 'ct-qty'; num.textContent = String(qty);
+          const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '＋'; plus.setAttribute('aria-label', '数量を増やす'); plus.disabled = qty >= it.maxQty;
+          minus.addEventListener('click', () => { setQty(e.id, qty - 1); render(); });
+          plus.addEventListener('click', () => { setQty(e.id, qty + 1); render(); });
+          ctl.append(minus, num, plus);
+          main.appendChild(ctl);
+        } else {
+          const p = document.createElement('p'); p.className = 'ct-off'; p.textContent = it.reason;
+          main.appendChild(p);
+        }
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'ct-del'; del.textContent = '削除';
+        del.addEventListener('click', () => { removeFromCart(e.id); render(); });
+        li.append(a, main, del);
+        list.appendChild(li);
+      }
+      $('ct-count').textContent = String(count);
+      $('ct-sum').textContent = yen(sum);
+      const warn = $('ct-warn');
+      warn.classList.toggle('hidden', !blocked);
+      warn.textContent = blocked ? '購入できない商品があります。削除してからお進みください。' : '';
+      ($('ship-submit') as HTMLButtonElement).disabled = blocked || count === 0;
+      show('body');
+    };
+    // 在庫に合わせて数量を直すときは、再描画の輪に入らないよう直接書く
+    const setQtyQuiet = (id: string, qty: number) => {
+      try {
+        const cart = readCart().map((c) => (c.id === id ? { ...c, qty } : c));
+        localStorage.setItem('felikko_cart', JSON.stringify(cart));
+      } catch {}
+    };
+
+    const load = async () => {
+      const cart = readCart();
+      if (cart.length === 0) return show('empty');
+      try {
+        const res = await fetch('/api/cart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: cart.map((e) => e.id) }) });
+        const data = await res.json();
+        items = Array.isArray(data.items) ? data.items : [];
+        render();
+      } catch {
+        $('ct-loading').textContent = 'カートを読み込めませんでした。ページを再読み込みしてください。';
+      }
+    };
+    load();
+
+    // お届け先フォーム（商品ページと同じ動き）
+    const shipForm = $('ship-form') as HTMLFormElement;
+    const shipError = $('ship-error');
+    const zipInput = shipForm.elements.namedItem('postal_code') as HTMLInputElement;
+    zipInput.addEventListener('input', async () => {
+      const code = zipInput.value.replace(/[^0-9]/g, '');
+      if (code.length !== 7) return;
+      try {
+        const r = await (await fetch(`/api/zip?code=${code}`)).json();
+        if (!r.found) return;
+        (shipForm.elements.namedItem('prefecture') as HTMLSelectElement).value = r.pref;
+        const city = shipForm.elements.namedItem('city') as HTMLInputElement;
+        if (!city.value) city.value = r.city;
+        (shipForm.elements.namedItem('line1') as HTMLInputElement).focus();
+      } catch {}
+    });
+    shipForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(shipForm);
+      const v = (k: string) => `${fd.get(k) ?? ''}`.trim();
+      const postal = v('postal_code').replace(/[^0-9]/g, '');
+      const phone = v('phone').replace(/[^0-9]/g, '');
+      const showErr = (t: string) => { shipError.textContent = t; shipError.classList.remove('hidden'); };
+      shipError.classList.add('hidden');
+      if (postal.length !== 7) return showErr('郵便番号は7けたの数字で入力してください。');
+      if (phone.length < 10 || phone.length > 11) return showErr('電話番号は10〜11けたの数字で入力してください。');
+      const submit = $('ship-submit') as HTMLButtonElement;
+      const original = submit.textContent ?? '';
+      submit.disabled = true; submit.textContent = '処理中...';
+      try {
+        const res = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: readCart().map((e) => ({ productId: e.id, quantity: e.qty })),
+            shipping: { name: `${v('last_name')} ${v('first_name')}`, postal_code: postal, prefecture: v('prefecture'), city: v('city'), line1: v('line1'), phone },
+          }),
+        });
+        const data = await res.json();
+        if (!data.url) throw new Error(data.error || 'エラーが発生しました');
+        location.href = data.url;
+      } catch (err) {
+        showErr(err instanceof Error ? err.message : 'エラーが発生しました');
+        submit.disabled = false; submit.textContent = original;
+        load();
+      }
+    });
+  </script>
+
+  <style is:global>
+    .ct-wrap { display:flex; justify-content:center; padding: clamp(12px,4vw,32px) clamp(8px,3vw,24px) 64px; background: var(--bg-secondary); }
+    .ct-card { width:100%; max-width:640px; background:#fff; border-radius:14px; border:1px solid var(--border-light); padding: clamp(18px,4vw,32px); }
+    .ct-h1 { margin:0 0 16px; font-size:22px; font-weight:700; }
+    .ct-h2 { margin:28px 0 12px; font-size:17px; font-weight:700; }
+    .ct-msg { padding:32px 0; text-align:center; font-size:14px; color:var(--text-secondary); }
+    .ct-btn { display:inline-block; margin-top:16px; border-radius:999px; background:var(--primary); color:#fff; font-weight:700; font-size:14px; padding:12px 28px; text-decoration:none; }
+    .ct-list { list-style:none; margin:0; padding:0; }
+    .ct-item { display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-top:1px solid var(--border-light); }
+    .ct-item:first-child { border-top:none; padding-top:0; }
+    .ct-thumb { flex:none; width:76px; height:76px; border-radius:10px; overflow:hidden; background:var(--bg-secondary); }
+    .ct-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ct-main { flex:1; min-width:0; }
+    .ct-title { display:block; font-size:14px; font-weight:600; line-height:1.5; color:inherit; text-decoration:none; overflow-wrap:anywhere; }
+    .ct-title:hover { color:var(--primary); }
+    .ct-price { margin:4px 0 8px; font-size:15px; font-weight:700; }
+    .ct-ctl { display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:999px; overflow:hidden; }
+    .ct-ctl button { width:36px; height:34px; font-size:16px; line-height:1; background:#fff; color:var(--text-primary); }
+    .ct-ctl button:disabled { color:var(--border); }
+    .ct-qty { min-width:28px; text-align:center; font-size:14px; font-weight:700; }
+    .ct-item.is-off .ct-thumb, .ct-item.is-off .ct-title { opacity:.5; }
+    .ct-off { margin:6px 0 0; font-size:13px; font-weight:600; color:var(--danger, #c0392b); }
+    .ct-del { flex:none; font-size:12px; color:var(--text-secondary); text-decoration:underline; padding:4px; }
+    .ct-total { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:6px; padding-top:16px; border-top:2px solid var(--border-light); font-size:13px; color:var(--text-secondary); }
+    .ct-total strong { font-size:22px; color:var(--text-primary); }
+    .ct-warn { margin:10px 0 0; font-size:13px; font-weight:600; color:var(--danger, #c0392b); }
+    .ct-more { display:block; margin-top:16px; text-align:center; font-size:13px; color:var(--primary); font-weight:600; }
+  </style>
+</BaseLayout>

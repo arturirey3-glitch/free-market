@@ -14,9 +14,11 @@ interface Props {
   // 検索用に別管理（SEO Rank Watch の対象）なので上書きしない。
   ogTitle?: string;
   ogDescription?: string;
+  // 検索結果に出さないページ（カートなど）
+  noindex?: boolean;
 }
 
-const { title = 'felikko | スタバ・マリメッコ雑貨のフリマ通販', description = 'felikkoはスタバグッズ・マリメッコ・北欧インテリア雑貨を中心としたフリマ通販サイト。即購入OK・送料込みで安心お買い物。', ogImage, ogImageWidth = 1200, ogImageHeight = 630, ogUrl, ogType = 'website', jsonLd, ogTitle, ogDescription } = Astro.props;
+const { title = 'felikko | スタバ・マリメッコ雑貨のフリマ通販', description = 'felikkoはスタバグッズ・マリメッコ・北欧インテリア雑貨を中心としたフリマ通販サイト。即購入OK・送料込みで安心お買い物。', ogImage, ogImageWidth = 1200, ogImageHeight = 630, ogUrl, ogType = 'website', jsonLd, ogTitle, ogDescription, noindex = false } = Astro.props;
 const cardTitle = ogTitle || title;
 const cardDescription = ogDescription || description;
 const siteUrl = 'https://www.felikko.com';
@@ -36,6 +38,7 @@ const GA_ID = /^G-[A-Z0-9]+$/.test(gaMeasurementId) ? gaMeasurementId : '';
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="stylesheet" href={globalStyles} />
     <title>{title}</title>
@@ -185,6 +188,11 @@ const GA_ID = /^G-[A-Z0-9]+$/.test(gaMeasurementId) ? gaMeasurementId : '';
                 </div>
               </div>
             </div>
+            <a id="cart-link" href="/cart" aria-label="カート"
+              class="relative hidden h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-stone-100 hover:text-[var(--text-primary)]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+              <span id="cart-badge" class="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[11px] font-bold leading-none text-white">0</span>
+            </a>
             <a href="/auth/login" class="hover:text-[var(--primary)]" data-auth-login>ログイン</a>
             <button type="button" class="hidden hover:text-[var(--primary)]" data-auth-logout>ログアウト</button>
             <a href="/dashboard/products/new" class="btn-primary">出品</a>
@@ -462,5 +470,22 @@ const GA_ID = /^G-[A-Z0-9]+$/.test(gaMeasurementId) ? gaMeasurementId : '';
     </script>
     <!-- サポートチャット（support.felikko.com） -->
     <script is:inline src="https://support.felikko.com/widget.js" defer></script>
-  </body>
+  <script>
+  // ヘッダーのカート：中身があるときだけ、点数つきで出す
+  import { cartCount, CART_EVENT } from '../lib/cartClient';
+  const paintCart = () => {
+    const link = document.getElementById('cart-link');
+    const badge = document.getElementById('cart-badge');
+    if (!link || !badge) return;
+    const n = cartCount();
+    badge.textContent = String(n);
+    link.classList.toggle('hidden', n === 0);
+    link.classList.toggle('flex', n > 0);
+  };
+  paintCart();
+  window.addEventListener(CART_EVENT, paintCart);
+  window.addEventListener('storage', paintCart);
+  window.addEventListener('pageshow', paintCart);
+</script>
+</body>
 </html>

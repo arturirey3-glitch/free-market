@@ -1,11 +1,35 @@
 import type { APIRoute } from 'astro';
 import { createSupabaseServer } from '../../lib/supabaseServer';
+import { cleanIds, loadCartProducts, CART_MAX_QTY } from '../../lib/cartServer';
 import {
   TRIAL_OPEN,
   computeCaptureDueAt, clampTrialDays, clampDeliveryDays, formatJaDate,
 } from '../../lib/trial';
 
 export const prerender = false;
+
+// お届け先（商品ページ・カートのフォームで入力されたもの）を整える
+function parseShipping(body: any) {
+  const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\r\n\t]/g, ' ').trim().slice(0, max);
+  const rawShip = (body && typeof body.shipping === 'object' && body.shipping) || {};
+  const ship = {
+    name: clean(rawShip.name, 60),
+    postal_code: clean(rawShip.postal_code, 8).replace(/[^0-9]/g, ''),
+    prefecture: clean(rawShip.prefecture, 10),
+    city: clean(rawShip.city, 80),
+    line1: clean(rawShip.line1, 120),
+    phone: clean(rawShip.phone, 15).replace(/[^0-9]/g, ''),
+  };
+  const ok = !!(ship.name && ship.postal_code.length === 7 && ship.prefecture && ship.city && ship.line1 && ship.phone.length >= 10);
+  const postalLabel = `${ship.postal_code.slice(0, 3)}-${ship.postal_code.slice(3)}`;
+  const shipLabel = `〒${postalLabel} ${ship.prefecture}${ship.city} ${ship.line1}　${ship.name} 様　TEL ${ship.phone}`;
+  const shippingData = {
+    name: ship.name,
+    phone: ship.phone,
+    address: { country: 'JP', postal_code: postalLabel, state: ship.prefecture, city: ship.city, line1: ship.line1 },
+  };
+  return { ok, shipLabel, shippingData };
+}
 
 export const POST: APIRoute = async ({ request, locals }) => {
   const headers = { 'Content-Type': 'application/json' };
@@ -23,6 +47,73 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const stripe = new Stripe(stripeSecretKey);
 
     const body = await request.json();
+
+    // ── カート（まとめ買い）：複数の商品を1回の支払いにまとめる ──
+    // 対象は通常の物販だけ。月額・デジタル・無料お試しの商品は入れられない。
+    if (Array.isArray(body?.items)) {
+      const siteUrl = new URL(request.url).origin;
+      const want = new Map<string, number>();
+      for (const it of body.items) {
+        const [id] = cleanIds([it?.productId]);
+        const qty = Math.floor(Number(it?.quantity));
+        if (id && qty >= 1) want.set(id, Math.min(qty, CART_MAX_QTY));
+      }
+      const products = await loadCartProducts(env, [...want.keys()]);
+      if (products.length === 0) {
+        return new Response(JSON.stringify({ error: 'カートに商品がありません' }), { status: 400, headers });
+      }
+      for (const p of products) {
+        if (!p.available) {
+          return new Response(JSON.stringify({ error: `「${p.title}」は購入できません（${p.reason}）。カートから外してください。` }), { status: 409, headers });
+        }
+        if ((want.get(p.id) ?? 0) > p.maxQty) {
+          return new Response(JSON.stringify({ error: `「${p.title}」は ${p.maxQty} 点までご購入いただけます。数量を減らしてください。` }), { status: 409, headers });
+        }
+      }
+      const s = parseShipping(body);
+      if (!s.ok) {
+        return new Response(JSON.stringify({ error: 'お届け先をすべて入力してください' }), { status: 400, headers });
+      }
+      const count = products.reduce((n, p) => n + (want.get(p.id) ?? 0), 0);
+      const summaryTitle = products.length === 1 ? products[0].title : `${products[0].title} ほか${products.length - 1}商品`;
+      const sellers = [...new Set(products.map((p) => p.sellerName).filter(Boolean))];
+      const cartSession = await stripe.checkout.sessions.create({
+        line_items: products.map((p) => ({
+          price_data: {
+            currency: 'jpy',
+            product_data: {
+              name: p.title,
+              ...(p.thumbnailUrl ? { images: [p.thumbnailUrl] } : {}),
+              metadata: { product_id: p.id },
+            },
+            unit_amount: p.price,
+          },
+          quantity: want.get(p.id) ?? 1,
+        })),
+        mode: 'payment',
+        locale: 'ja',
+        phone_number_collection: { enabled: false },
+        payment_intent_data: { shipping: s.shippingData },
+        custom_text: { submit: { message: `お届け先：${s.shipLabel}` } },
+        after_expiration: { recovery: { enabled: true } },
+        success_url: `${siteUrl}/cart?checkout=success`,
+        cancel_url: `${siteUrl}/cart?checkout=cancel`,
+        metadata: {
+          cart: 'true',
+          cart_count: String(count),
+          // 「短いID:数量」の並び（例: 239562e1:1,bc8cdd2f:2）
+          cart_items: products.map((p) => `${p.shortId}:${want.get(p.id) ?? 1}`).join(',').slice(0, 480),
+          product_id: products[0].id,
+          product_title: summaryTitle.slice(0, 480),
+          seller_name: sellers.join('・').slice(0, 200),
+          product_url: `${siteUrl}/products/${products[0].shortId}`,
+          payment_method: 'card',
+          ship_to: s.shipLabel.slice(0, 480),
+        },
+      });
+      return new Response(JSON.stringify({ url: cartSession.url }), { status: 200, headers });
+    }
+
     const { productId, sellerName } = body;
 
     if (!productId) {
@@ -51,26 +142,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // ── 物販商品：お届け先は商品ページのフォームで入力してもらう ──
     const ownShipping = product.product_type !== 'digital' && !isSubscription;
-    const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\r\n\t]/g, ' ').trim().slice(0, max);
-    const rawShip = (body && typeof body.shipping === 'object' && body.shipping) || {};
-    const ship = {
-      name: clean(rawShip.name, 60),
-      postal_code: clean(rawShip.postal_code, 8).replace(/[^0-9]/g, ''),
-      prefecture: clean(rawShip.prefecture, 10),
-      city: clean(rawShip.city, 80),
-      line1: clean(rawShip.line1, 120),
-      phone: clean(rawShip.phone, 15).replace(/[^0-9]/g, ''),
-    };
-    if (ownShipping && (!ship.name || ship.postal_code.length !== 7 || !ship.prefecture || !ship.city || !ship.line1 || ship.phone.length < 10)) {
+    const parsedShip = parseShipping(body);
+    if (ownShipping && !parsedShip.ok) {
       return new Response(JSON.stringify({ error: 'お届け先をすべて入力してください' }), { status: 400, headers });
     }
-    const postalLabel = `${ship.postal_code.slice(0, 3)}-${ship.postal_code.slice(3)}`;
-    const shipLabel = `〒${postalLabel} ${ship.prefecture}${ship.city} ${ship.line1}　${ship.name} 様　TEL ${ship.phone}`;
-    const shippingData = {
-      name: ship.name,
-      phone: ship.phone,
-      address: { country: 'JP', postal_code: postalLabel, state: ship.prefecture, city: ship.city, line1: ship.line1 },
-    };
+    const { shipLabel, shippingData } = parsedShip;
 
     // ── 無料お試しの可否は DB を正とする ──────────────────────────
     // クライアントから渡されたフラグは信用しない（勝手に「お試し」にされると請求できなくなる）。

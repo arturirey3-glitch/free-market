@@ -84,11 +84,36 @@ export const POST: APIRoute = async ({ request, locals }) => {
 </td></tr>
 </table></td></tr></table></body></html>`;
 
-  const orderBox = (productTitle: string, sellerName: string, orderDate: string, orderId: string, receiptUrl: string, amountFormatted: string) => `
+  // ─── カート（まとめ買い）の明細 ───────────────────────────────
+  // metadata.cart が付いた注文だけ、Stripe から商品ごとの明細を取る。
+  // 取れなかった場合は空で返し、メールと通知は「◯◯ ほか2商品」の表示のまま送る。
+  type CartLine = { name: string; quantity: number; amount: number };
+  const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+  const cartLines = async (session: any): Promise<CartLine[]> => {
+    if (session?.metadata?.cart !== 'true') return [];
+    try {
+      const li = await stripe.checkout.sessions.listLineItems(session.id, { limit: 50 });
+      return li.data.map((l: any) => ({ name: l.description ?? '商品', quantity: l.quantity ?? 1, amount: l.amount_total ?? 0 }));
+    } catch (e) {
+      console.error('[webhook] cart line items failed', session?.id, e);
+      return [];
+    }
+  };
+  const cartHtml = (lines: CartLine[]) => lines.length === 0 ? '' : `
+  <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">
+    ${lines.map((l) => `<tr><td style="font-size:13px;color:#1a1a1a;padding:6px 0;border-top:1px solid #eee;">${esc(l.name)}<span style="color:#888;">　× ${l.quantity}</span></td><td style="font-size:13px;color:#1a1a1a;padding:6px 0;border-top:1px solid #eee;text-align:right;white-space:nowrap;">¥${l.amount.toLocaleString('ja-JP')}</td></tr>`).join('')}
+  </table>`;
+  const cartDiscord = (lines: CartLine[]) => lines.length === 0 ? [] : [{
+    name: `🛒 まとめ買い（${lines.reduce((n, l) => n + l.quantity, 0)}点）`,
+    value: lines.map((l) => `・${l.name} × ${l.quantity}（¥${l.amount.toLocaleString('ja-JP')}）`).join('\n').slice(0, 1000),
+    inline: false,
+  }];
+
+  const orderBox = (productTitle: string, sellerName: string, orderDate: string, orderId: string, receiptUrl: string, amountFormatted: string, itemsHtml = '') => `
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:12px;margin-bottom:24px;">
 <tr><td style="padding:20px;">
   <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#888;letter-spacing:0.1em;">■ 注文明細</p>
-  <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#1a1a1a;">${productTitle}</p>
+  ${itemsHtml ? itemsHtml : `<p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#1a1a1a;">${productTitle}</p>`}
   <table width="100%" cellpadding="0" cellspacing="0">
     <tr><td style="font-size:13px;color:#555;padding:4px 0;">出品者</td><td style="font-size:13px;color:#1a1a1a;font-weight:600;text-align:right;">${sellerName}</td></tr>
     <tr><td style="font-size:13px;color:#555;padding:4px 0;border-top:1px solid #eee;">注文日</td><td style="font-size:13px;color:#1a1a1a;text-align:right;border-top:1px solid #eee;">${orderDate}</td></tr>
@@ -119,6 +144,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const receiptUrl = `${siteUrl2}/receipts/${orderId}`;
     const orderDate = new Date((session.created ?? Date.now() / 1000) * 1000).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
     const amountFormatted = `¥${amount.toLocaleString('ja-JP')}`;
+    const lines = await cartLines(session);
+    const itemsHtml = cartHtml(lines);
 
     console.log('[webhook] checkout.session.completed payment_status:', session.payment_status, 'email:', buyerEmail);
 
@@ -172,6 +199,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         { name: '💴 金額', value: amountFormatted, inline: true },
         { name: '🏷 出品者', value: sellerName, inline: true },
         { name: '🧾 注文ID', value: String(orderId || '-'), inline: false },
+        ...cartDiscord(lines),
         ...(meta.ship_to ? [{ name: '📦 お届け先', value: String(meta.ship_to).replace(/　/g, '\n'), inline: false }] : []),
       ]
     );
@@ -190,7 +218,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         await sendEmail(buyerEmail, `【felikko】${trialDays}日間の無料お試しを開始しました`, emailLayout(`
 <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#1a1a1a;">${trialDays}日間、無料でお試しいただけます</p>
 <p style="margin:0 0 24px;font-size:14px;color:#555;">${buyerName} 様、ご注文ありがとうございます。<br><strong>現時点ではまだ請求は発生していません。</strong></p>
-${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted)}
+${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted, itemsHtml)}
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f3ff;border:2px solid #7c3aed;border-radius:12px;margin-bottom:24px;">
 <tr><td style="padding:20px;">
   <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:#5b21b6;">お支払いについて</p>
@@ -211,7 +239,7 @@ ${lineBlock}`));
         await sendEmail(buyerEmail, '【felikko】ご購入ありがとうございます', emailLayout(`
 <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#1a1a1a;">ご購入ありがとうございます！</p>
 <p style="margin:0 0 24px;font-size:14px;color:#555;">${buyerName} 様、felikkoをご利用いただきありがとうございます。<br>以下の商品のご購入が完了しました。</p>
-${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted)}
+${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted, itemsHtml)}
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;"><tr><td align="center">
   <a href="${productUrl}" style="display:inline-block;background:#2e7d32;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:14px 36px;border-radius:100px;">商品ページを確認する</a>
 </td></tr></table>
@@ -226,7 +254,7 @@ ${lineBlock}`));
         await sendEmail(buyerEmail, '【felikko】コンビニ支払い番号のご案内', emailLayout(`
 <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#1a1a1a;">コンビニ支払い番号が発行されました</p>
 <p style="margin:0 0 24px;font-size:14px;color:#555;">${buyerName} 様、ご注文ありがとうございます。<br>以下の情報をお持ちのコンビニにてお支払いください。</p>
-${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted)}
+${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted, itemsHtml)}
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#fff9e6;border:2px solid #f59e0b;border-radius:12px;margin-bottom:24px;">
 <tr><td style="padding:20px;">
   <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#92400e;">⚠️ お支払い期限: ${expiresAt}</p>
@@ -256,6 +284,8 @@ ${lineBlock}`));
     const receiptUrl = `${siteUrl2}/receipts/${orderId}`;
     const orderDate = new Date((session.created ?? Date.now() / 1000) * 1000).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
     const amountFormatted = `¥${amount.toLocaleString('ja-JP')}`;
+    const lines = await cartLines(session);
+    const itemsHtml = cartHtml(lines);
 
     console.log('[webhook] async_payment_succeeded email:', buyerEmail);
 
@@ -267,6 +297,7 @@ ${lineBlock}`));
         { name: '💴 金額', value: amountFormatted, inline: true },
         { name: '🏷 出品者', value: sellerName, inline: true },
         { name: '🧾 注文ID', value: String(orderId || '-'), inline: false },
+        ...cartDiscord(lines),
       ]
     );
 
@@ -274,7 +305,7 @@ ${lineBlock}`));
       await sendEmail(buyerEmail, '【felikko】お支払いが確認されました', emailLayout(`
 <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#1a1a1a;">お支払いを確認しました！</p>
 <p style="margin:0 0 24px;font-size:14px;color:#555;">${buyerName} 様、コンビニでのお支払いを確認しました。<br>ご購入ありがとうございます。発送準備を進めます。</p>
-${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted)}
+${orderBox(productTitle, sellerName, orderDate, orderId, receiptUrl, amountFormatted, itemsHtml)}
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;"><tr><td align="center">
   <a href="${productUrl}" style="display:inline-block;background:#2e7d32;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:14px 36px;border-radius:100px;">商品ページを確認する</a>
 </td></tr></table>
