@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { COLUMNS, findColumn } from '../../data/columns';
+import { createSupabaseServer } from '../../lib/supabaseServer';
+
+export const prerender = false;
+
+const column = findColumn(Astro.params.slug ?? '');
+if (!column) return new Response(null, { status: 404 });
+
+const url = `https://www.felikko.com/column/${column.slug}`;
+const fmt = (d: string) => d.replaceAll('-', '/');
+const updated = column.updatedAt ?? column.publishedAt;
+
+// 記事の下に、関係のある公開中の商品を並べる（商品名に productQuery が入っているもの）
+let products: any[] = [];
+try {
+  const supabase = createSupabaseServer();
+  const { data } = await supabase
+    .from('products')
+    .select('id,title,price,category,thumbnail_url,is_pickup,profiles:owner_id(display_name,avatar_url),trial_enabled,trial_days,is_subscription')
+    .eq('status', 'published')
+    .ilike('title', `%${column.productQuery}%`)
+    .order('sort_order', { ascending: true, nullsFirst: false })
+    .order('created_at', { ascending: false })
+    .limit(8);
+  products = data ?? [];
+} catch {}
+
+const others = COLUMNS.filter(c => c.slug !== column.slug).slice(0, 4);
+
+const jsonLd = JSON.stringify([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: column.title,
+    description: column.description,
+    datePublished: column.publishedAt,
+    dateModified: updated,
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'felikko', url: 'https://www.felikko.com' },
+    publisher: { '@type': 'Organization', name: 'felikko', url: 'https://www.felikko.com' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: column.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://www.felikko.com/' },
+      { '@type': 'ListItem', position: 2, name: 'コラム', item: 'https://www.felikko.com/column' },
+      { '@type': 'ListItem', position: 3, name: column.title, item: url },
+    ],
+  },
+]);
+---
+<BaseLayout title={`${column.title} | felikko`} description={column.description} ogUrl={url} ogType="article" jsonLd={jsonLd}>
+  <div class="ca-wrap">
+    <article class="ca-card">
+      <nav class="ca-crumb" aria-label="パンくず">
+        <a href="/">ホーム</a><span>›</span><a href="/column">コラム</a>
+      </nav>
+
+      <header class="ca-hero">
+        <span class="ca-theme">{column.theme}</span>
+        <h1 class="ca-h1">{column.title}</h1>
+        <p class="ca-date">
+          <time datetime={column.publishedAt}>{fmt(column.publishedAt)}</time>
+          {updated !== column.publishedAt && <span>（更新 <time datetime={updated}>{fmt(updated)}</time>）</span>}
+          <span>・felikko</span>
+        </p>
+      </header>
+
+      <section class="ca-answer" aria-label="先に答え">
+        <p class="ca-answer-title">先に答え</p>
+        <ul>
+          {column.answer.map(a => <li>{a}</li>)}
+        </ul>
+      </section>
+
+      {column.sections.map(s => (
+        <section class="ca-sec">
+          <h2 class="ca-h2">{s.heading}</h2>
+          {s.paragraphs?.map(p => <p>{p}</p>)}
+          {s.list && (s.ordered
+            ? <ol class="ca-ol">{s.list.map(i => <li>{i}</li>)}</ol>
+            : <ul class="ca-ul">{s.list.map(i => <li>{i}</li>)}</ul>)}
+          {s.note && <p class="ca-note">{s.note}</p>}
+        </section>
+      ))}
+
+      <section class="ca-sec">
+        <h2 class="ca-h2">よくある質問</h2>
+        <dl class="ca-faq">
+          {column.faq.map(f => (
+            <div>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="ca-sec ca-products">
+        <h2 class="ca-h2">felikko の{column.productLabel}</h2>
+        {products.length > 0 ? (
+          <div class="ca-grid">
+            {products.map(p => <ProductCard product={p} />)}
+          </div>
+        ) : (
+          <p class="ca-empty">いま出品中の{column.productLabel}は、商品一覧からご覧いただけます。</p>
+        )}
+        <a class="ca-btn" href={`/products?q=${encodeURIComponent(column.productQuery)}`}>{column.productLabel}をすべて見る</a>
+      </section>
+
+      {others.length > 0 && (
+        <section class="ca-sec ca-others">
+          <h2 class="ca-h2">ほかのコラム</h2>
+          <ul>
+            {others.map(o => <li><a href={`/column/${o.slug}`}>{o.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </article>
+  </div>
+
+  <style>
+    .ca-wrap { display:flex; flex-direction:column; align-items:center; padding: clamp(12px,4vw,32px) clamp(8px,3vw,24px) 64px; background: var(--bg-secondary); }
+    .ca-card { width:100%; max-width:760px; background:#fff; border-radius:14px; border:1px solid var(--border-light); box-shadow:0 12px 40px -12px rgba(15,23,42,.12); overflow:hidden; }
+    .ca-crumb, .ca-hero, .ca-answer, .ca-sec { padding-left: clamp(16px,4vw,32px); padding-right: clamp(16px,4vw,32px); }
+    .ca-crumb { display:flex; gap:8px; padding-top:16px; font-size:12px; color:var(--text-placeholder); }
+    .ca-crumb a { color:var(--text-secondary); text-decoration:none; }
+    .ca-crumb a:hover { color:var(--primary); }
+    .ca-hero { padding-top:14px; padding-bottom:20px; }
+    .ca-theme { display:inline-block; border-radius:999px; background:var(--primary-light); color:var(--primary-hover); font-size:12px; font-weight:700; padding:3px 12px; }
+    .ca-h1 { margin:12px 0 10px; font-size:clamp(21px,4.6vw,26px); font-weight:700; line-height:1.5; }
+    .ca-date { margin:0; display:flex; flex-wrap:wrap; gap:4px; font-size:12px; color:var(--text-placeholder); }
+    .ca-answer { margin: 0 clamp(16px,4vw,32px) 8px; padding:16px 18px; border:1px solid var(--primary); border-radius:12px; background:var(--primary-light); }
+    .ca-answer-title { margin:0 0 8px; font-size:13px; font-weight:700; color:var(--primary-hover); }
+    .ca-answer ul { margin:0; padding-left:1.2em; }
+    .ca-answer li { font-size:14px; line-height:1.8; font-weight:600; }
+    .ca-sec { padding-top:24px; padding-bottom:8px; }
+    .ca-sec:last-child { padding-bottom:32px; }
+    .ca-h2 { position:relative; margin:0 0 14px; padding-left:12px; font-size:18px; font-weight:700; line-height:1.5; }
+    .ca-h2::before { content:""; position:absolute; left:0; top:5px; bottom:5px; width:4px; border-radius:2px; background:var(--primary); }
+    .ca-sec p { margin:0 0 14px; font-size:15px; line-height:1.9; color:var(--text-primary); }
+    .ca-ul, .ca-ol { margin:0 0 14px; padding-left:1.4em; }
+    .ca-ul li, .ca-ol li { margin-bottom:8px; font-size:15px; line-height:1.8; }
+    .ca-sec p.ca-note { padding:12px 14px; border-radius:10px; background:var(--bg-secondary); font-size:13px; line-height:1.8; color:var(--text-secondary); }
+    .ca-faq { margin:0; }
+    .ca-faq > div { padding:14px 0; border-top:1px solid var(--border-light); }
+    .ca-faq > div:first-child { border-top:none; padding-top:0; }
+    .ca-faq dt { font-size:15px; font-weight:700; line-height:1.6; }
+    .ca-faq dt::before { content:"Q. "; color:var(--primary); }
+    .ca-faq dd { margin:6px 0 0; font-size:14px; line-height:1.8; color:var(--text-secondary); }
+    .ca-products { margin-top:16px; padding-top:28px; padding-bottom:28px; border-top:1px solid var(--border-light); background:var(--bg-secondary); }
+    .ca-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; margin-bottom:18px; }
+    .ca-sec p.ca-empty { font-size:14px; color:var(--text-secondary); }
+    .ca-btn { display:block; width:100%; max-width:320px; margin:0 auto; text-align:center; font-size:15px; font-weight:700; padding:13px 16px; border-radius:10px; background:var(--primary); color:#fff; text-decoration:none; }
+    .ca-btn:hover { background:var(--primary-hover); }
+    .ca-others ul { margin:0; padding-left:1.2em; }
+    .ca-others li { margin-bottom:8px; font-size:14px; line-height:1.7; }
+    .ca-others a { color:var(--primary); font-weight:600; }
+  </style>
+</BaseLayout>

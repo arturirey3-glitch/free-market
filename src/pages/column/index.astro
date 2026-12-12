@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COLUMNS } from '../../data/columns';
+
+export const prerender = false;
+
+const desc = 'マットやクッションカバー、生地の選び方・お手入れの疑問に答える読み物です。サイズの測り方や洗い方を、やさしくまとめています。';
+const columns = [...COLUMNS].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+const fmt = (d: string) => d.replaceAll('-', '/');
+---
+<BaseLayout title="コラム｜マット・クッションカバーの選び方とお手入れ | felikko" description={desc} ogUrl="https://www.felikko.com/column">
+  <div class="cl-wrap">
+    <div class="cl-card">
+      <div class="cl-hero">
+        <h1 class="cl-h1">コラム</h1>
+        <p class="cl-lead">マットやクッションカバーの「どれを選べばいい？」「どうやって洗う？」に答える読み物です。</p>
+      </div>
+      <ul class="cl-list">
+        {columns.map(c => (
+          <li>
+            <a class="cl-item" href={`/column/${c.slug}`}>
+              <span class="cl-meta"><span class="cl-theme">{c.theme}</span><time datetime={c.publishedAt}>{fmt(c.publishedAt)}</time></span>
+              <span class="cl-title">{c.title}</span>
+              <span class="cl-desc">{c.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <style>
+    .cl-wrap { display:flex; flex-direction:column; align-items:center; padding: clamp(12px,4vw,32px) clamp(8px,3vw,24px) 64px; background: var(--bg-secondary); }
+    .cl-card { width:100%; max-width:760px; background:#fff; border-radius:14px; border:1px solid var(--border-light); box-shadow:0 12px 40px -12px rgba(15,23,42,.12); overflow:hidden; }
+    .cl-hero { padding:32px clamp(16px,4vw,32px) 24px; border-bottom:1px solid var(--border-light); background: linear-gradient(180deg, var(--primary-light) 0%, #fff 100%); }
+    .cl-h1 { margin:0 0 10px; font-size:26px; font-weight:700; }
+    .cl-lead { margin:0; font-size:14px; line-height:1.8; color:var(--text-secondary); }
+    .cl-list { list-style:none; margin:0; padding:0; }
+    .cl-list li + li { border-top:1px solid var(--border-light); }
+    .cl-item { display:flex; flex-direction:column; gap:6px; padding:20px clamp(16px,4vw,32px); text-decoration:none; color:inherit; }
+    .cl-item:hover { background: var(--bg-secondary); }
+    .cl-meta { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--text-placeholder); }
+    .cl-theme { border-radius:999px; background:var(--primary-light); color:var(--primary-hover); font-weight:700; padding:2px 10px; }
+    .cl-title { font-size:17px; font-weight:700; line-height:1.5; }
+    .cl-item:hover .cl-title { color:var(--primary); }
+    .cl-desc { font-size:13px; line-height:1.7; color:var(--text-secondary); }
+  </style>
+</BaseLayout>

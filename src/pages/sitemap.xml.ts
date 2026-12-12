@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { createSupabaseServer } from '../lib/supabaseServer';
+import { COLUMNS } from '../data/columns';
 
 export const prerender = false;
 
@@ -13,6 +14,7 @@ export const GET: APIRoute = async () => {
     // 末尾スラッシュ必須（スラッシュなしは308リダイレクトになるため）
     { url: '/about/', priority: '0.5', changefreq: 'monthly' },
     { url: '/fabric', priority: '0.8', changefreq: 'weekly' },
+    { url: '/column', priority: '0.7', changefreq: 'weekly' },
     { url: '/contact', priority: '0.4', changefreq: 'monthly' },
     { url: '/privacy/', priority: '0.3', changefreq: 'yearly' },
     { url: '/law/', priority: '0.3', changefreq: 'yearly' },
@@ -41,11 +43,21 @@ export const GET: APIRoute = async () => {
 
   const today = new Date().toISOString().slice(0, 10);
 
+  // コラム（読み物）
+  const columnUrls = COLUMNS.map(c => ({ url: `/column/${c.slug}`, lastmod: c.updatedAt ?? c.publishedAt, priority: '0.7', changefreq: 'monthly' }));
+
   const entries = [
     ...staticPages.map(p => `
   <url>
     <loc>${siteUrl}${p.url}</loc>
     <lastmod>${today}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`),
+    ...columnUrls.map(p => `
+  <url>
+    <loc>${siteUrl}${p.url}</loc>
+    <lastmod>${p.lastmod}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`),
