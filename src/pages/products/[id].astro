@@ -1195,6 +1195,7 @@ const jsonLdString = JSON.stringify(jsonLd);
     // 親要素の重なり順・変形の影響を受けないよう body 直下へ移す
     if (shipModal) document.body.appendChild(shipModal);
     const shipForm = document.getElementById('ship-form') as HTMLFormElement | null;
+    bindShipForm(shipForm, document.getElementById('ship-clear'));
     const shipError = document.getElementById('ship-error');
     let shipProduct: Record<string, string> = {};
     const openShip = () => { shipModal?.classList.remove('hidden'); shipModal?.classList.add('flex'); document.body.style.overflow = 'hidden'; };
@@ -1297,6 +1298,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 
     // --- Admin sections ---
     import { addToCart, inCart, CART_EVENT } from '../../lib/cartClient';
+    import { bindShipForm } from '../../lib/shipStore';
     import { supabase } from '../../lib/supabaseClient';
     const PRODUCT_ID = document.querySelector<HTMLButtonElement>('[data-product-id]')?.dataset.productId ?? '';
 
@@ -2178,6 +2180,7 @@ lineCopyBtn?.addEventListener('click', () => {
           <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）09012345678</p>
         </div>
       <p class="text-xs text-[var(--text-secondary)]">次の画面でお支払い方法を入力します。</p>
+      <p class="text-xs text-[var(--text-placeholder)]">入力した内容は、次回のためにこの端末に保存されます。<button type="button" id="ship-clear" class="hidden underline">入力内容を消す</button></p>
       <p id="ship-error" class="hidden text-sm text-[var(--danger)]"></p>
       <button type="submit" id="ship-submit" class="inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--primary)] text-[15px] font-bold text-white transition-colors hover:bg-[var(--primary-hover)] disabled:opacity-60">お支払いへ進む</button>
     </form>

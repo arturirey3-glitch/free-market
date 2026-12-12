@@ -58,6 +58,7 @@ export const prerender = false;
             <p class="mt-1 text-right text-xs text-[var(--text-placeholder)]">例）09012345678</p>
           </div>
           <p class="text-xs text-[var(--text-secondary)]">次の画面でお支払い方法を入力します。</p>
+      <p class="text-xs text-[var(--text-placeholder)]">入力した内容は、次回のためにこの端末に保存されます。<button type="button" id="ship-clear" class="hidden underline">入力内容を消す</button></p>
           <p id="ship-error" class="hidden text-sm text-[var(--danger)]"></p>
           <button type="submit" id="ship-submit" class="inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--primary)] text-[15px] font-bold text-white transition-colors hover:bg-[var(--primary-hover)] disabled:opacity-60">まとめてお支払いへ進む</button>
         </form>
@@ -84,6 +85,7 @@ export const prerender = false;
 
   <script>
     import { readCart, setQty, removeFromCart, clearCart } from '../lib/cartClient';
+    import { bindShipForm } from '../lib/shipStore';
 
     type Item = { id: string; shortId: string; title: string; price: number; thumbnailUrl: string | null; maxQty: number; available: boolean; reason: string };
     const $ = (id: string) => document.getElementById(id)!;
@@ -182,6 +184,7 @@ export const prerender = false;
     // お届け先フォーム（商品ページと同じ動き）
     const shipForm = $('ship-form') as HTMLFormElement;
     const shipError = $('ship-error');
+    bindShipForm(shipForm, document.getElementById('ship-clear'));
     const zipInput = shipForm.elements.namedItem('postal_code') as HTMLInputElement;
     zipInput.addEventListener('input', async () => {
       const code = zipInput.value.replace(/[^0-9]/g, '');
