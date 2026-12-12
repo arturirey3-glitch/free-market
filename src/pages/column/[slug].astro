@@ -21,11 +21,18 @@ try {
     .from('products')
     .select('id,title,price,category,thumbnail_url,is_pickup,profiles:owner_id(display_name,avatar_url),trial_enabled,trial_days,is_subscription')
     .eq('status', 'published')
-    .ilike('title', `%${column.productQuery}%`)
+    .ilike('title', `%${column.productTitle ?? column.productQuery}%`)
     .order('sort_order', { ascending: true, nullsFirst: false })
     .order('created_at', { ascending: false })
-    .limit(8);
-  products = data ?? [];
+    .limit(column.productTitle ? 200 : 8);
+  let rows = data ?? [];
+  if (column.productExclude) rows = rows.filter(p => !column.productExclude!.some(w => (p.title ?? '').includes(w)));
+  if (column.productSize) {
+    const re = new RegExp(column.productSize);
+    const hit = rows.filter(p => re.test(p.title ?? ''));
+    rows = hit.length > 0 ? hit : rows;
+  }
+  products = rows.slice(0, 8);
 } catch {}
 
 const others = COLUMNS.filter(c => c.slug !== column.slug).slice(0, 4);

@@ -32,6 +32,11 @@ export interface Column {
   faq: { q: string; a: string }[];
   productQuery: string;
   productLabel: string;
+  // 商品名に productQuery が入っていない場合の絞り込み（任意）。
+  // productTitle で広くさがし、productExclude の言葉を含むものを外し、productSize に合うものを先に並べる。
+  productTitle?: string;
+  productExclude?: string[];
+  productSize?: string; // 正規表現
 }
 
 export const COLUMNS: Column[] = [
@@ -235,6 +240,9 @@ export const COLUMNS: Column[] = [
     ],
     productQuery: '玄関マット',
     productLabel: '玄関マット',
+    productTitle: 'マット',
+    productExclude: ['トイレ', 'ランチ', 'バス'],
+    productSize: '40\\s*(センチ|cm)?\\s*[×xX]\\s*60|50\\s*(センチ|cm)?\\s*[×xX]\\s*80',
   },
 ];
 
