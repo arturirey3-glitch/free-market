@@ -2051,12 +2051,12 @@ lineCopyBtn?.addEventListener('click', () => {
           <span>{product.shipping_payer?.includes('出品者') ? '送料込み' : product.shipping_payer ? '着払い' : ''}</span>
         )}
         {reviews.length > 0 && (
-          <>
+          <span class={`items-center gap-1 ${canCart ? "hidden min-[360px]:inline-flex" : "inline-flex"}`}>
             <span class="text-stone-300">·</span>
             <span class="text-[var(--star)]">★</span>
             <span class="font-semibold text-stone-600">{ratingRounded}</span>
             <span>({reviews.length}件)</span>
-          </>
+          </span>
         )}
       </div>
     </div>
@@ -2074,7 +2074,7 @@ lineCopyBtn?.addEventListener('click', () => {
     <!-- Comment icon -->
     <button
       onclick="document.getElementById('product-comments')?.scrollIntoView({behavior:'smooth'})"
-      class="inline-flex items-center justify-center gap-1 h-9 min-w-[2.25rem] px-2 rounded-full border border-stone-200 text-stone-500 hover:text-stone-700 hover:border-stone-300 transition-colors shrink-0"
+      class={`${canCart ? "hidden min-[430px]:inline-flex" : "inline-flex"} items-center justify-center gap-1 h-9 min-w-[2.25rem] px-2 rounded-full border border-stone-200 text-stone-500 hover:text-stone-700 hover:border-stone-300 transition-colors shrink-0`}
       aria-label="コメント"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2095,7 +2095,7 @@ lineCopyBtn?.addEventListener('click', () => {
     <div id="mobile-buy-area" class="shrink-0 flex items-center gap-2">
       {canCart && (
         <button type="button" data-add-cart data-icon-only data-product-id={product.id} aria-label="カートに入れる"
-          class="relative inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border-2 border-[var(--primary)] bg-white text-[var(--primary)] active:scale-[0.98]">
+          class="relative inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border-2 border-[var(--primary)] bg-white text-[var(--primary)] active:scale-[0.98] sm:h-[44px] sm:w-[44px]">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
           <span data-add-cart-check class="absolute -right-1 -top-1 hidden h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] font-bold leading-none text-white">✓</span>
         </button>
@@ -2123,7 +2123,7 @@ lineCopyBtn?.addEventListener('click', () => {
             <circle cx="16.376" cy="19.674" r="1.688" fill="#fff"/>
             <path d="M4.574 4.474a.9.9 0 0 1 .9-.9h13.904c.271 0 .528.123.699.334.17.211.237.488.18.754l-1.406 6.596c-.078.368-.376.648-.747.702l-.428.063c-.272.04-.663.1-1.133.17-1.858.277-4.438.682-6.538 1.014l-.07.013c-.253.05-.522.116-.687.161-.053.016-.075.024-.075.024l-.004.002c-.268.123-.443.383-.443.683 0 .41.342.754.758.754H18.015a.9.9 0 1 1 0 1.8H7.33c-1.407 0-2.558-1.146-2.558-2.554 0-1.035.614-1.914 1.487-2.317.203-.095.475-.162.62-.196l.343-.077C7.638 11.726 10.298 11.317 12.79 10.94l.943-.14 1.044-4.926H5.474a.9.9 0 0 1-.9-.9Z" fill="#fff"/>
           </svg>
-          {isTrial ? `${trialDays}日間 無料で試す` : product.is_subscription ? '申し込む' : '購入手続きへ'}
+          {isTrial ? `${trialDays}日間 無料で試す` : product.is_subscription ? '申し込む' : canCart ? <><span class="sm:hidden">購入する</span><span class="hidden sm:inline">購入手続きへ</span></> : '購入手続きへ'}
         </button>
       )}
       <!-- オーナー用編集ボタン（モバイル）→ JSで表示切替 -->
