@@ -7642,62 +7642,6 @@
     "nextReviewDate": "2026-12-07T00:16:38.346Z"
   },
   {
-    "keyword": "デッドプール リュック",
-    "targetPath": "/products/8801b02e",
-    "actions": [
-      {
-        "runId": "2026-12-06",
-        "keyword": "デッドプール リュック",
-        "targetPath": "/products/8801b02e",
-        "needs": "デッドプールのリュックを探す購入検討者が、寸法と財布の付属、素材や縫製上の注意を確認して商品を選びたい。",
-        "gap": "現行meta descriptionは挨拶と装飾で切れ、販売者記載の寸法・財布付属が抜けていた。Web検索上位1〜3件ではバックパック、ぬいぐるみ、ミニリュックなど形態が異なり、当該商品の識別に寸法と付属品の明記が有用。検索順序は参考でありGSC順位ではない。他商品の仕様を転用しない。",
-        "done": "対象商品のmeta description（OG/Twitterにも共通）を、底面約20×36cm・高さ約46cm・0.8kg・ポリエステル75％/PU25％・財布付き・海外製品の縫製注意を先に確認できる説明へ変更。現行販売者の記載のみ使用。",
-        "method": "meta_description",
-        "sources": [
-          "https://www.felikko.com/products/8801b02e",
-          "https://www.superdelivery.com/p/r/pd_p/18581329/",
-          "https://store.shopping.yahoo.co.jp/cox-online/aeoncinema.html"
-        ],
-        "deployedAt": "2026-12-06T00:15:43.134Z",
-        "deploymentEvidence": "{\"deployedAt\":\"2026-12-06T00:15:43.134Z\",\"url\":\"https://www.felikko.com/products/8801b02e\",\"commit\":\"5a7e228f73772770c8b6e3ba803671cbf39feda9\",\"workflow\":\"https://github.com/arturirey3-glitch/free-market/actions/runs/47586704513\",\"conclusion\":\"success\",\"http\":200,\"description\":\"デッドプールのリュック、財布付きです。サイズは底面約20×36cm、高さ約46cm、重量0.8kg。素材はポリエステル75％・PU25％。商品写真と寸法をご確認ください。海外製品のため縫製や糸の始末が荒く、ほつれがある場合があります。\",\"verified\":\"Production meta description, OG and Twitter descriptions match; title, robots and canonical unchanged.\"}",
-        "date": "2026-12-06",
-        "rankAtAction": 12.5,
-        "baseline": {
-          "keyword": "デッドプール リュック",
-          "targetPath": "/products/8801b02e",
-          "rank": 12.5,
-          "impressions": 2,
-          "clicks": 0,
-          "ctr": 0,
-          "scope": {
-            "siteUrl": "sc-domain:felikko.com",
-            "targetOrigin": "https://www.felikko.com",
-            "country": null,
-            "device": null,
-            "type": "web"
-          },
-          "startDate": "2026-11-26",
-          "endDate": "2026-12-02"
-        }
-      }
-    ],
-    "reviews": [
-      {
-        "reviewedAt": "2026-12-18T00:10:32.102Z",
-        "outcome": "improved",
-        "window": {
-          "startDate": "2026-12-08",
-          "endDate": "2026-12-14"
-        },
-        "rank": 9,
-        "impressions": 5,
-        "clicks": 1
-      }
-    ],
-    "status": "active",
-    "nextReviewDate": "2026-12-13T00:15:43.134Z"
-  },
-  {
     "keyword": "スタバ クッション",
     "targetPath": "/products/2ba87b5d",
     "actions": [
@@ -7809,5 +7753,96 @@
     ],
     "status": "observing",
     "nextReviewDate": "2026-12-25T00:15:34.539Z"
+  },
+  {
+    "keyword": "デッドプール リュック",
+    "targetPath": "/products/8801b02e",
+    "actions": [
+      {
+        "runId": "2026-12-06",
+        "keyword": "デッドプール リュック",
+        "targetPath": "/products/8801b02e",
+        "needs": "デッドプールのリュックを探す購入検討者が、寸法と財布の付属、素材や縫製上の注意を確認して商品を選びたい。",
+        "gap": "現行meta descriptionは挨拶と装飾で切れ、販売者記載の寸法・財布付属が抜けていた。Web検索上位1〜3件ではバックパック、ぬいぐるみ、ミニリュックなど形態が異なり、当該商品の識別に寸法と付属品の明記が有用。検索順序は参考でありGSC順位ではない。他商品の仕様を転用しない。",
+        "done": "対象商品のmeta description（OG/Twitterにも共通）を、底面約20×36cm・高さ約46cm・0.8kg・ポリエステル75％/PU25％・財布付き・海外製品の縫製注意を先に確認できる説明へ変更。現行販売者の記載のみ使用。",
+        "method": "meta_description",
+        "sources": [
+          "https://www.felikko.com/products/8801b02e",
+          "https://www.superdelivery.com/p/r/pd_p/18581329/",
+          "https://store.shopping.yahoo.co.jp/cox-online/aeoncinema.html"
+        ],
+        "deployedAt": "2026-12-06T00:15:43.134Z",
+        "deploymentEvidence": "{\"deployedAt\":\"2026-12-06T00:15:43.134Z\",\"url\":\"https://www.felikko.com/products/8801b02e\",\"commit\":\"5a7e228f73772770c8b6e3ba803671cbf39feda9\",\"workflow\":\"https://github.com/arturirey3-glitch/free-market/actions/runs/47586704513\",\"conclusion\":\"success\",\"http\":200,\"description\":\"デッドプールのリュック、財布付きです。サイズは底面約20×36cm、高さ約46cm、重量0.8kg。素材はポリエステル75％・PU25％。商品写真と寸法をご確認ください。海外製品のため縫製や糸の始末が荒く、ほつれがある場合があります。\",\"verified\":\"Production meta description, OG and Twitter descriptions match; title, robots and canonical unchanged.\"}",
+        "date": "2026-12-06",
+        "rankAtAction": 12.5,
+        "baseline": {
+          "keyword": "デッドプール リュック",
+          "targetPath": "/products/8801b02e",
+          "rank": 12.5,
+          "impressions": 2,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-26",
+          "endDate": "2026-12-02"
+        }
+      },
+      {
+        "runId": "2026-12-19",
+        "keyword": "デッドプール リュック",
+        "targetPath": "/products/8801b02e",
+        "needs": "デッドプールのリュックを探す購入検討者が、サイズと付属品を比較して希望の品か判断したい。",
+        "gap": "現在のWeb検索上位3件を調査。販売元TOKYO DESIGN CHANNELの丸型ミニリュック、メーカー直営SMALL PLANETのバックパック、MESUCA JAPANのスーパーデリバリー出品は形態・寸法が異なる。検索順は概算でGSC順位ではない。現行felikko販売本文は底面約20×36cm・高さ46cm・財布付属を明記するが、検索タイトルは残り点数と装飾のみでサイズ・付属品がない。一次情報で確認済みの比較項目を見出しに示す有用な余地がある。本日の保存済み完全一致7日基準値12/9–12/15は5表示・1クリック・9位。",
+        "done": "対象商品限定で検索titleを「デッドプール リュック｜財布付き・高さ約46cm | felikko」に変更し、連動するOG/Twitter titleも更新。販売者本文で確認した寸法・付属品のみ使用。Astroビルド、SEO管理12テスト、diff check成功。本番HTTP200と新titleを検証。他meta・canonical・robots・JSON-LDは不変。観察中18ページのtitle・meta・canonical・JSON-LD不変を検証。",
+        "method": "target-specific-search-title",
+        "sources": [
+          "https://www.felikko.com/products/8801b02e",
+          "https://tokyodesignchannel.com/c/aeoncinema/61290045",
+          "https://www.smallplanet-online.com/view/item/000000006441?category_page_id=ct7"
+        ],
+        "deployedAt": "2026-12-19T00:15:14.683Z",
+        "deploymentEvidence": "Commit aa483d9cf515da9858883ad26d671c6d737644a6 pushed to origin/main using existing Git authentication. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/50416380432 succeeded. Production https://www.felikko.com/products/8801b02e HTTP200 and exact search/OG/Twitter title verified at 2026-12-19T00:15:14.683Z. Other metadata/canonical/robots/JSON-LD unchanged; 18 observing page metadata unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-19",
+        "rankAtAction": 9,
+        "baseline": {
+          "keyword": "デッドプール リュック",
+          "targetPath": "/products/8801b02e",
+          "rank": 9,
+          "impressions": 5,
+          "clicks": 1,
+          "ctr": 0.2,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-09",
+          "endDate": "2026-12-15"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "reviewedAt": "2026-12-18T00:10:32.102Z",
+        "outcome": "improved",
+        "window": {
+          "startDate": "2026-12-08",
+          "endDate": "2026-12-14"
+        },
+        "rank": 9,
+        "impressions": 5,
+        "clicks": 1
+      }
+    ],
+    "status": "observing",
+    "nextReviewDate": "2026-12-26T00:15:14.683Z"
   }
 ]
