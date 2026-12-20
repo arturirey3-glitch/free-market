@@ -7762,73 +7762,6 @@
     "nextReviewDate": "2026-12-05T00:15:22.286Z"
   },
   {
-    "keyword": "スタバ ランチョンマット",
-    "targetPath": "/products/1d15bd1c",
-    "actions": [
-      {
-        "keyword": "スタバ ランチョンマット",
-        "targetPath": "/products/1d15bd1c",
-        "runId": "2026-11-30",
-        "needs": "People searching for this placemat need to compare its color, dimensions and included items against their table and tableware. GSC recorded only one query impression; no demand volume or brand authenticity is inferred.",
-        "gap": "Saved 28-day exact query/page GSC: 1 impression, 0 clicks, average position 16. Primary live listing confirms green and approximately 30 x 45 cm and says plates/cups are excluded. Investigated current upper search results including official Starbucks holiday mat (different 40 x 25 cm two-piece item) and seller Rakuma listing (different novelty two-piece item); these primary pages show that size and contents help distinguish products. Search order is approximate, not measured Google ranking. Existing target search description leads with greeting/shipping and omits green and tableware exclusion. Registered exact keyword/path then fetched exact seven-day baseline Nov 20-26, 1 impression, 0 clicks, position 16 before editing. Other items specifications were not transferred.",
-        "done": "Updated only the target product UUID meta description and linked OG/Twitter/Product description to lead with green and approximately 30 x 45 cm, specify that plates/cups are excluded, suggest comparing table/tableware dimensions and direct color/quantity questions to existing comments. No material, authenticity, demand, reviews or shipping promises added. Astro build, 12 SEO management tests and diff checks passed; GSC prior observations verified unchanged with one snapshot appended. Production HTTP200 and exact new description/Product JSON-LD verified; title/canonical/robots and other metadata/JSON-LD unchanged; all 19 observing/achieved page metadata unchanged.",
-        "method": "target-specific-meta-description",
-        "sources": [
-          "https://www.felikko.com/products/1d15bd1c",
-          "https://menu.starbucks.co.jp/4524785640658",
-          "https://item.fril.jp/402f2b4d76c49b0dbb4d34e0dec54e1f"
-        ],
-        "deployedAt": "2026-11-30T00:16:38.346Z",
-        "deploymentEvidence": "Commit 2a79adaa025a33e6ababee758db7fc2609a7796f pushed to origin/main using existing Git workflow. https://github.com/arturirey3-glitch/free-market/actions/runs/46327755282 completed successfully. Production https://www.felikko.com/products/1d15bd1c HTTP200 and exact description/Product JSON-LD verified at 2026-11-30T00:16:38.346Z. Exact description and Product JSON-LD match; title/canonical/robots and all other metadata/JSON-LD unchanged; all observing/achieved page metadata unchanged. deployedAt is conservative first fully verified live time.",
-        "date": "2026-11-30",
-        "rankAtAction": 16,
-        "baseline": {
-          "keyword": "スタバ ランチョンマット",
-          "targetPath": "/products/1d15bd1c",
-          "rank": 16,
-          "impressions": 1,
-          "clicks": 0,
-          "ctr": 0,
-          "scope": {
-            "siteUrl": "sc-domain:felikko.com",
-            "targetOrigin": "https://www.felikko.com",
-            "country": null,
-            "device": null,
-            "type": "web"
-          },
-          "startDate": "2026-11-20",
-          "endDate": "2026-11-26"
-        }
-      }
-    ],
-    "reviews": [
-      {
-        "reviewedAt": "2026-12-08T00:10:32.976Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-28",
-          "endDate": "2026-12-04"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-18T00:10:32.102Z",
-        "outcome": "improved",
-        "window": {
-          "startDate": "2026-12-08",
-          "endDate": "2026-12-14"
-        },
-        "rank": 13.2,
-        "impressions": 5,
-        "clicks": 0
-      }
-    ],
-    "status": "active",
-    "nextReviewDate": "2026-12-07T00:16:38.346Z"
-  },
-  {
     "keyword": "スタバ クッション",
     "targetPath": "/products/2ba87b5d",
     "actions": [
@@ -8031,5 +7964,107 @@
     ],
     "status": "observing",
     "nextReviewDate": "2026-12-26T00:15:14.683Z"
+  },
+  {
+    "keyword": "スタバ ランチョンマット",
+    "targetPath": "/products/1d15bd1c",
+    "actions": [
+      {
+        "keyword": "スタバ ランチョンマット",
+        "targetPath": "/products/1d15bd1c",
+        "runId": "2026-11-30",
+        "needs": "People searching for this placemat need to compare its color, dimensions and included items against their table and tableware. GSC recorded only one query impression; no demand volume or brand authenticity is inferred.",
+        "gap": "Saved 28-day exact query/page GSC: 1 impression, 0 clicks, average position 16. Primary live listing confirms green and approximately 30 x 45 cm and says plates/cups are excluded. Investigated current upper search results including official Starbucks holiday mat (different 40 x 25 cm two-piece item) and seller Rakuma listing (different novelty two-piece item); these primary pages show that size and contents help distinguish products. Search order is approximate, not measured Google ranking. Existing target search description leads with greeting/shipping and omits green and tableware exclusion. Registered exact keyword/path then fetched exact seven-day baseline Nov 20-26, 1 impression, 0 clicks, position 16 before editing. Other items specifications were not transferred.",
+        "done": "Updated only the target product UUID meta description and linked OG/Twitter/Product description to lead with green and approximately 30 x 45 cm, specify that plates/cups are excluded, suggest comparing table/tableware dimensions and direct color/quantity questions to existing comments. No material, authenticity, demand, reviews or shipping promises added. Astro build, 12 SEO management tests and diff checks passed; GSC prior observations verified unchanged with one snapshot appended. Production HTTP200 and exact new description/Product JSON-LD verified; title/canonical/robots and other metadata/JSON-LD unchanged; all 19 observing/achieved page metadata unchanged.",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/1d15bd1c",
+          "https://menu.starbucks.co.jp/4524785640658",
+          "https://item.fril.jp/402f2b4d76c49b0dbb4d34e0dec54e1f"
+        ],
+        "deployedAt": "2026-11-30T00:16:38.346Z",
+        "deploymentEvidence": "Commit 2a79adaa025a33e6ababee758db7fc2609a7796f pushed to origin/main using existing Git workflow. https://github.com/arturirey3-glitch/free-market/actions/runs/46327755282 completed successfully. Production https://www.felikko.com/products/1d15bd1c HTTP200 and exact description/Product JSON-LD verified at 2026-11-30T00:16:38.346Z. Exact description and Product JSON-LD match; title/canonical/robots and all other metadata/JSON-LD unchanged; all observing/achieved page metadata unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-11-30",
+        "rankAtAction": 16,
+        "baseline": {
+          "keyword": "スタバ ランチョンマット",
+          "targetPath": "/products/1d15bd1c",
+          "rank": 16,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-20",
+          "endDate": "2026-11-26"
+        }
+      },
+      {
+        "runId": "2026-12-20",
+        "keyword": "スタバ ランチョンマット",
+        "targetPath": "/products/1d15bd1c",
+        "needs": "ランチョンマットを探す購入検討者が、色・寸法・販売範囲を比較して、お皿やカップまで付属する商品かを判断したい。",
+        "gap": "本日のWeb検索上位の販売者ページ（小浜商店、スターバックス公式、メルカリ出品）を調査。桜カフェマット42.5×32cm、公式40×25cmの2枚セット、ジンジャーブレッド柄2枚セットなど異なる商品が並ぶ。検索順は参考でGSC順位ではない。対象出品者本文はグリーン・約30×45cm・お皿やカップは付属しないことを確認できるが、検索タイトルには付属範囲がなく、写真の食器を含むか見出しから判断できない。既存説明文の事実をタイトルにも示す有用な余地がある。本日の保存済み28日完全一致計測は7表示・0クリック・平均14.2857位、編集前7日基準値12/10–12/16は5表示・0クリック・13.2位。GA4対象ページ5表示は補助情報のみ。",
+        "done": "対象商品UUID限定で検索titleを「スタバ ランチョンマット｜グリーン・約30×45cm・食器付属なし | felikko」に変更し、連動するOG/Twitter titleも更新。出品者が明記する付属範囲を追加し、寸法に約・cmを明示。Astroビルド、SEO管理12テスト、diff check成功。本番HTTP200と新titleを検証。他meta・canonical・robots・全JSON-LDは不変。観察中18ページのtitle・meta・canonical・JSON-LD不変を検証。",
+        "method": "target-specific-search-title",
+        "sources": [
+          "https://www.felikko.com/products/1d15bd1c",
+          "https://menu.starbucks.co.jp/4524785640658",
+          "https://store.shopping.yahoo.co.jp/ohama-shouten/sb-sakura2026-luncheon.html"
+        ],
+        "deployedAt": "2026-12-20T00:14:50.738Z",
+        "deploymentEvidence": "Commit 4904d6f778258174c3418e8d9025ed42812f11b1 pushed to origin/main using existing Git authentication. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/50558058846 succeeded. Production https://www.felikko.com/products/1d15bd1c HTTP200 and exact search/OG/Twitter title verified at 2026-12-20T00:14:50.738Z. Other metadata/canonical/robots/JSON-LD unchanged; 18 observing page metadata unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-20",
+        "rankAtAction": 13.2,
+        "baseline": {
+          "keyword": "スタバ ランチョンマット",
+          "targetPath": "/products/1d15bd1c",
+          "rank": 13.2,
+          "impressions": 5,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-10",
+          "endDate": "2026-12-16"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "reviewedAt": "2026-12-08T00:10:32.976Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-28",
+          "endDate": "2026-12-04"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-18T00:10:32.102Z",
+        "outcome": "improved",
+        "window": {
+          "startDate": "2026-12-08",
+          "endDate": "2026-12-14"
+        },
+        "rank": 13.2,
+        "impressions": 5,
+        "clicks": 0
+      }
+    ],
+    "status": "observing",
+    "nextReviewDate": "2026-12-27T00:14:50.738Z"
   }
 ]
