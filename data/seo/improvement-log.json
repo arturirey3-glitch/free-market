@@ -2620,680 +2620,6 @@
     "nextReviewDate": "2026-09-29T00:16:57.458Z"
   },
   {
-    "keyword": "マリメッコ トイレマット",
-    "targetPath": "/products/5af4e64c",
-    "actions": [
-      {
-        "keyword": "マリメッコ トイレマット",
-        "targetPath": "/products/5af4e64c",
-        "needs": "柄を指定してトイレマットを探す人が、寸法と単品・セットの違いを確認して購入したい。",
-        "gap": "Web検索上位に現れたマリメッコ公式カテゴリと商品ページは用途・寸法を明示。対象商品の説明にはマットのみの記載とフタカバーの説明が混在しており、販売内容を把握しにくい。Web検索順は概略でGoogle実測順位ではない。ホームへのクルミッ子トート検索は掲載商品との適合を確認できず選択しなかった。",
-        "done": "対象商品の説明冒頭だけに40×50cm・マット単品・フタカバー付属なしを既存説明に基づき明記。混在するフタカバー説明を補足し、設置寸法と未記載のお手入れ方法の確認、既存コメント欄へのリンクを追加。",
-        "method": "product-single-mat-contents-clarification",
-        "sources": [
-          "https://www.marimekko.jp/shop/marimekko/item/list/category_id/228",
-          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/24857",
-          "https://www.felikko.com/products/5af4e64c"
-        ],
-        "runId": "2026-09-30",
-        "deployedAt": "2026-09-30T00:15:30.755Z",
-        "deploymentEvidence": "Commit ab43fa8a16d543fa31bd520cd7dba8e6c0e67610 pushed to origin/main through existing Git workflow. Production https://www.felikko.com/products/5af4e64c returned HTTP 200 with black-toilet-mat-guide and new copy. Title, description, robots and canonical unchanged versus pre-edit HTML. Three control products /products/84123212, /products/2e94330a, /products/86ffd483 return HTTP 200, retain their guides and head fields, and do not contain the new guide. npm run build and 10 SEO management tests passed. Historical observations preserved unchanged. Timestamp is successful production verification, a conservative cooldown start. GitHub workflow https://github.com/arturirey3-glitch/free-market/actions/runs/36649291045 completed successfully.",
-        "date": "2026-09-30",
-        "rankAtAction": 8.5,
-        "baseline": {
-          "keyword": "マリメッコ トイレマット",
-          "targetPath": "/products/5af4e64c",
-          "rank": 8.5,
-          "impressions": 2,
-          "clicks": 0,
-          "ctr": 0,
-          "scope": {
-            "siteUrl": "sc-domain:felikko.com",
-            "targetOrigin": "https://www.felikko.com",
-            "country": null,
-            "device": null,
-            "type": "web"
-          },
-          "startDate": "2026-09-20",
-          "endDate": "2026-09-26"
-        }
-      },
-      {
-        "keyword": "マリメッコ トイレマット",
-        "targetPath": "/products/5af4e64c",
-        "runId": "2026-11-27",
-        "needs": "柄のあるトイレマットを探す人が、色・寸法・単品かセットかを確認して購入判断したい。GSC28日・7日は各1表示・0クリック・平均16位で、需要の大きさは推定しない。",
-        "gap": "現行公開商品と販売元の商品詳細・メーカー公式を調査。比較先は寸法と用途を明示する一方、対象の検索用説明は挨拶から始まり末尾が途中で切れ、フタカバーと混同しやすい。確認済みのブラック・40×50cm・単品を検索用説明の冒頭にまとめる余地がある。Web検索順は概略でありGSC実測順位ではない。公式別商品の素材・寸法やブランド正規性は転用しない。",
-        "done": "対象UUID限定でmeta descriptionと連動するOG/Twitter/Product descriptionを整理。ブラック・40×50cm・マット単品・フタカバーなしを先頭に明示し、敷く場所の寸法確認と既存コメント欄への相談を案内。前回の本文追記とは異なる方法。ビルド、SEO管理12テスト、差分検証成功。本番HTTP200・新説明一致・title/canonical/robots/説明以外のJSON-LD不変と、観測中16ページのメタ情報不変を確認。",
-        "method": "target-specific-meta-description",
-        "sources": [
-          "https://www.felikko.com/products/5af4e64c",
-          "https://store.shopping.yahoo.co.jp/carpet-ishibashi/y-fleur-5560.html",
-          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929"
-        ],
-        "deployedAt": "2026-11-27T03:14:16.606Z",
-        "deploymentEvidence": "Commit f145bea9c29553b66b2ba9d6688ae46bcf230395 pushed to origin/main through existing Git workflow. Production https://www.felikko.com/products/5af4e64c HTTP200 and exact description verified at 2026-11-27T03:14:16.606Z. Protected metadata and 16 observing pages verified unchanged. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/45932899711 . deployedAt is conservative first successful live verification.",
-        "date": "2026-11-27",
-        "rankAtAction": 16,
-        "baseline": {
-          "keyword": "マリメッコ トイレマット",
-          "targetPath": "/products/5af4e64c",
-          "rank": 16,
-          "impressions": 1,
-          "clicks": 0,
-          "ctr": 0,
-          "scope": {
-            "siteUrl": "sc-domain:felikko.com",
-            "targetOrigin": "https://www.felikko.com",
-            "country": null,
-            "device": null,
-            "type": "web"
-          },
-          "startDate": "2026-11-17",
-          "endDate": "2026-11-23"
-        }
-      }
-    ],
-    "reviews": [
-      {
-        "reviewedAt": "2026-10-08T00:10:09.998Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-09-28",
-          "endDate": "2026-10-04"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-09T00:10:09.376Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-09-29",
-          "endDate": "2026-10-05"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-10T00:10:09.523Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-09-30",
-          "endDate": "2026-10-06"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-11T00:10:10.079Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-01",
-          "endDate": "2026-10-07"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-12T00:10:10.400Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-02",
-          "endDate": "2026-10-08"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-13T00:10:10.755Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-03",
-          "endDate": "2026-10-09"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-14T00:10:13.183Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-04",
-          "endDate": "2026-10-10"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-15T00:10:10.056Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-05",
-          "endDate": "2026-10-11"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-16T00:10:12.156Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-06",
-          "endDate": "2026-10-12"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-17T00:10:11.147Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-07",
-          "endDate": "2026-10-13"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-18T00:10:11.916Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-08",
-          "endDate": "2026-10-14"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-19T00:10:11.166Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-09",
-          "endDate": "2026-10-15"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-20T00:10:11.108Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-10",
-          "endDate": "2026-10-16"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-21T00:10:10.516Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-11",
-          "endDate": "2026-10-17"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-22T00:10:09.479Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-12",
-          "endDate": "2026-10-18"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-23T00:10:09.912Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-13",
-          "endDate": "2026-10-19"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-24T00:10:11.017Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-14",
-          "endDate": "2026-10-20"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-25T00:10:11.264Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-15",
-          "endDate": "2026-10-21"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-26T00:10:13.606Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-16",
-          "endDate": "2026-10-22"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-27T00:10:12.572Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-17",
-          "endDate": "2026-10-23"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-28T00:10:12.304Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-18",
-          "endDate": "2026-10-24"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-29T00:10:11.557Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-19",
-          "endDate": "2026-10-25"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-30T00:10:11.351Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-20",
-          "endDate": "2026-10-26"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-10-31T00:10:12.329Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-21",
-          "endDate": "2026-10-27"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-01T00:10:11.481Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-22",
-          "endDate": "2026-10-28"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-01T10:06:28.864Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-23",
-          "endDate": "2026-10-29"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-03T00:10:13.644Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-24",
-          "endDate": "2026-10-30"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-04T00:10:13.781Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-25",
-          "endDate": "2026-10-31"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-05T00:10:12.937Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-26",
-          "endDate": "2026-11-01"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-06T00:10:16.498Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-27",
-          "endDate": "2026-11-02"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-07T00:10:12.929Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-28",
-          "endDate": "2026-11-03"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-08T00:10:17.378Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-29",
-          "endDate": "2026-11-04"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-09T00:10:19.867Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-30",
-          "endDate": "2026-11-05"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-10T00:10:16.531Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-10-31",
-          "endDate": "2026-11-06"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-11T00:10:47.464Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-01",
-          "endDate": "2026-11-07"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-12T00:10:55.221Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-02",
-          "endDate": "2026-11-08"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-13T00:10:32.566Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-03",
-          "endDate": "2026-11-09"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-14T00:10:24.402Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-04",
-          "endDate": "2026-11-10"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-15T00:10:24.704Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-05",
-          "endDate": "2026-11-11"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-16T00:10:22.981Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-06",
-          "endDate": "2026-11-12"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-17T00:11:01.915Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-07",
-          "endDate": "2026-11-13"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-18T00:10:22.939Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-08",
-          "endDate": "2026-11-14"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-20T00:10:30.444Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-10",
-          "endDate": "2026-11-16"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-21T00:10:28.496Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-17"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-22T00:10:29.276Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-12",
-          "endDate": "2026-11-18"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-23T00:10:29.440Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-13",
-          "endDate": "2026-11-19"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-24T00:10:29.498Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-14",
-          "endDate": "2026-11-20"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-25T00:10:32.132Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-15",
-          "endDate": "2026-11-21"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-27T03:10:30.835Z",
-        "outcome": "no_improvement",
-        "window": {
-          "startDate": "2026-11-17",
-          "endDate": "2026-11-23"
-        },
-        "rank": 16,
-        "impressions": 1,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-06T00:10:31.329Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-26",
-          "endDate": "2026-12-02"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-07T00:10:35.967Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-27",
-          "endDate": "2026-12-03"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-08T00:10:32.976Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-28",
-          "endDate": "2026-12-04"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-18T00:10:32.102Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-08",
-          "endDate": "2026-12-14"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-19T00:10:31.669Z",
-        "outcome": "improved",
-        "window": {
-          "startDate": "2026-12-09",
-          "endDate": "2026-12-15"
-        },
-        "rank": 9,
-        "impressions": 1,
-        "clicks": 0
-      }
-    ],
-    "status": "active",
-    "nextReviewDate": "2026-12-04T03:14:16.606Z"
-  },
-  {
     "keyword": "スタバクルミッ子トートバッグ",
     "targetPath": "/",
     "actions": [
@@ -8418,5 +7744,714 @@
     ],
     "status": "observing",
     "nextReviewDate": "2026-12-27T00:14:50.738Z"
+  },
+  {
+    "keyword": "マリメッコ トイレマット",
+    "targetPath": "/products/5af4e64c",
+    "actions": [
+      {
+        "keyword": "マリメッコ トイレマット",
+        "targetPath": "/products/5af4e64c",
+        "needs": "柄を指定してトイレマットを探す人が、寸法と単品・セットの違いを確認して購入したい。",
+        "gap": "Web検索上位に現れたマリメッコ公式カテゴリと商品ページは用途・寸法を明示。対象商品の説明にはマットのみの記載とフタカバーの説明が混在しており、販売内容を把握しにくい。Web検索順は概略でGoogle実測順位ではない。ホームへのクルミッ子トート検索は掲載商品との適合を確認できず選択しなかった。",
+        "done": "対象商品の説明冒頭だけに40×50cm・マット単品・フタカバー付属なしを既存説明に基づき明記。混在するフタカバー説明を補足し、設置寸法と未記載のお手入れ方法の確認、既存コメント欄へのリンクを追加。",
+        "method": "product-single-mat-contents-clarification",
+        "sources": [
+          "https://www.marimekko.jp/shop/marimekko/item/list/category_id/228",
+          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/24857",
+          "https://www.felikko.com/products/5af4e64c"
+        ],
+        "runId": "2026-09-30",
+        "deployedAt": "2026-09-30T00:15:30.755Z",
+        "deploymentEvidence": "Commit ab43fa8a16d543fa31bd520cd7dba8e6c0e67610 pushed to origin/main through existing Git workflow. Production https://www.felikko.com/products/5af4e64c returned HTTP 200 with black-toilet-mat-guide and new copy. Title, description, robots and canonical unchanged versus pre-edit HTML. Three control products /products/84123212, /products/2e94330a, /products/86ffd483 return HTTP 200, retain their guides and head fields, and do not contain the new guide. npm run build and 10 SEO management tests passed. Historical observations preserved unchanged. Timestamp is successful production verification, a conservative cooldown start. GitHub workflow https://github.com/arturirey3-glitch/free-market/actions/runs/36649291045 completed successfully.",
+        "date": "2026-09-30",
+        "rankAtAction": 8.5,
+        "baseline": {
+          "keyword": "マリメッコ トイレマット",
+          "targetPath": "/products/5af4e64c",
+          "rank": 8.5,
+          "impressions": 2,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-09-20",
+          "endDate": "2026-09-26"
+        }
+      },
+      {
+        "keyword": "マリメッコ トイレマット",
+        "targetPath": "/products/5af4e64c",
+        "runId": "2026-11-27",
+        "needs": "柄のあるトイレマットを探す人が、色・寸法・単品かセットかを確認して購入判断したい。GSC28日・7日は各1表示・0クリック・平均16位で、需要の大きさは推定しない。",
+        "gap": "現行公開商品と販売元の商品詳細・メーカー公式を調査。比較先は寸法と用途を明示する一方、対象の検索用説明は挨拶から始まり末尾が途中で切れ、フタカバーと混同しやすい。確認済みのブラック・40×50cm・単品を検索用説明の冒頭にまとめる余地がある。Web検索順は概略でありGSC実測順位ではない。公式別商品の素材・寸法やブランド正規性は転用しない。",
+        "done": "対象UUID限定でmeta descriptionと連動するOG/Twitter/Product descriptionを整理。ブラック・40×50cm・マット単品・フタカバーなしを先頭に明示し、敷く場所の寸法確認と既存コメント欄への相談を案内。前回の本文追記とは異なる方法。ビルド、SEO管理12テスト、差分検証成功。本番HTTP200・新説明一致・title/canonical/robots/説明以外のJSON-LD不変と、観測中16ページのメタ情報不変を確認。",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/5af4e64c",
+          "https://store.shopping.yahoo.co.jp/carpet-ishibashi/y-fleur-5560.html",
+          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929"
+        ],
+        "deployedAt": "2026-11-27T03:14:16.606Z",
+        "deploymentEvidence": "Commit f145bea9c29553b66b2ba9d6688ae46bcf230395 pushed to origin/main through existing Git workflow. Production https://www.felikko.com/products/5af4e64c HTTP200 and exact description verified at 2026-11-27T03:14:16.606Z. Protected metadata and 16 observing pages verified unchanged. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/45932899711 . deployedAt is conservative first successful live verification.",
+        "date": "2026-11-27",
+        "rankAtAction": 16,
+        "baseline": {
+          "keyword": "マリメッコ トイレマット",
+          "targetPath": "/products/5af4e64c",
+          "rank": 16,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-17",
+          "endDate": "2026-11-23"
+        }
+      },
+      {
+        "runId": "2026-12-22",
+        "keyword": "マリメッコ トイレマット",
+        "targetPath": "/products/5af4e64c",
+        "needs": "People searching for this toilet mat need to compare dimensions, color and whether a lid cover is included before choosing an item.",
+        "gap": "Current primary seller listing confirms black, 40 x 50 cm and mat-only contents. Search title currently contains color and dimensions but omits mat-only and lid-cover exclusion, although the seller description mixes lid-cover compatibility text with the mat-only listing. Current upper web search results include the seller ISHIBASHI Fleur 55 x 60 cm mat and official Marimekko Unikko mats with different dimensions. These primary pages distinguish product type and dimensions; search order is approximate and is not a measured Google ranking. No other product attributes or brand authenticity are inferred. Saved finalized 28-day exact query/page measurement Nov 21-Dec 18: 2 impressions, 0 clicks, position 12.5. Pre-edit seven-day exact query/page baseline Dec 12-18: 1 impression, 0 clicks, position 9.",
+        "done": "Updated only the target product UUID search title to retain the existing keyword, black and 40 x 50 cm and add mat-only / no lid cover. Linked OG/Twitter titles follow this title. Seller facts only; no authenticity, demand, reviews or shipping claims added. Astro build and 12 SEO management tests passed. Production HTTP200 and exact title verified; other metadata, canonical, robots and JSON-LD unchanged; all 18 observing pages metadata/JSON-LD unchanged.",
+        "method": "target-specific-search-title",
+        "sources": [
+          "https://www.felikko.com/products/5af4e64c",
+          "https://store.shopping.yahoo.co.jp/carpet-ishibashi/y-fleur-5560.html",
+          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929"
+        ],
+        "deployedAt": "2026-12-22T00:15:34.456Z",
+        "deploymentEvidence": "Commit d77318d49e46f2dd4567b49cd5b9cb9cdaadbd7f pushed to origin/main using existing Git authentication. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/50932950074 deploy job succeeded. Production https://www.felikko.com/products/5af4e64c HTTP200 and exact new search/OG/Twitter title verified at 2026-12-22T00:15:34.456Z. Other metadata/canonical/robots/JSON-LD unchanged; 18 observing pages metadata unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-22",
+        "rankAtAction": 9,
+        "baseline": {
+          "keyword": "マリメッコ トイレマット",
+          "targetPath": "/products/5af4e64c",
+          "rank": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-12",
+          "endDate": "2026-12-18"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "reviewedAt": "2026-10-08T00:10:09.998Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-09-28",
+          "endDate": "2026-10-04"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-09T00:10:09.376Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-09-29",
+          "endDate": "2026-10-05"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-10T00:10:09.523Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-09-30",
+          "endDate": "2026-10-06"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-11T00:10:10.079Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-01",
+          "endDate": "2026-10-07"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-12T00:10:10.400Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-02",
+          "endDate": "2026-10-08"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-13T00:10:10.755Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-03",
+          "endDate": "2026-10-09"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-14T00:10:13.183Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-04",
+          "endDate": "2026-10-10"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-15T00:10:10.056Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-05",
+          "endDate": "2026-10-11"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-16T00:10:12.156Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-06",
+          "endDate": "2026-10-12"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-17T00:10:11.147Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-07",
+          "endDate": "2026-10-13"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-18T00:10:11.916Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-08",
+          "endDate": "2026-10-14"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-19T00:10:11.166Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-09",
+          "endDate": "2026-10-15"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-20T00:10:11.108Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-10",
+          "endDate": "2026-10-16"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-21T00:10:10.516Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-11",
+          "endDate": "2026-10-17"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-22T00:10:09.479Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-12",
+          "endDate": "2026-10-18"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-23T00:10:09.912Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-13",
+          "endDate": "2026-10-19"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-24T00:10:11.017Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-14",
+          "endDate": "2026-10-20"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-25T00:10:11.264Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-15",
+          "endDate": "2026-10-21"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-26T00:10:13.606Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-16",
+          "endDate": "2026-10-22"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-27T00:10:12.572Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-17",
+          "endDate": "2026-10-23"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-28T00:10:12.304Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-18",
+          "endDate": "2026-10-24"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-29T00:10:11.557Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-19",
+          "endDate": "2026-10-25"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-30T00:10:11.351Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-20",
+          "endDate": "2026-10-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-10-31T00:10:12.329Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-21",
+          "endDate": "2026-10-27"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-01T00:10:11.481Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-22",
+          "endDate": "2026-10-28"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-01T10:06:28.864Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-23",
+          "endDate": "2026-10-29"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-03T00:10:13.644Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-24",
+          "endDate": "2026-10-30"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-04T00:10:13.781Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-25",
+          "endDate": "2026-10-31"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-05T00:10:12.937Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-26",
+          "endDate": "2026-11-01"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-06T00:10:16.498Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-27",
+          "endDate": "2026-11-02"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-07T00:10:12.929Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-28",
+          "endDate": "2026-11-03"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-08T00:10:17.378Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-29",
+          "endDate": "2026-11-04"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-09T00:10:19.867Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-30",
+          "endDate": "2026-11-05"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-10T00:10:16.531Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-10-31",
+          "endDate": "2026-11-06"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-11T00:10:47.464Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-07"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-12T00:10:55.221Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-02",
+          "endDate": "2026-11-08"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-13T00:10:32.566Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-03",
+          "endDate": "2026-11-09"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-14T00:10:24.402Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-04",
+          "endDate": "2026-11-10"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-15T00:10:24.704Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-05",
+          "endDate": "2026-11-11"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-16T00:10:22.981Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-06",
+          "endDate": "2026-11-12"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-17T00:11:01.915Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-07",
+          "endDate": "2026-11-13"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-18T00:10:22.939Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-08",
+          "endDate": "2026-11-14"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-20T00:10:30.444Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-10",
+          "endDate": "2026-11-16"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-21T00:10:28.496Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-11",
+          "endDate": "2026-11-17"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-22T00:10:29.276Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-12",
+          "endDate": "2026-11-18"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-23T00:10:29.440Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-13",
+          "endDate": "2026-11-19"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-24T00:10:29.498Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-14",
+          "endDate": "2026-11-20"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-25T00:10:32.132Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-15",
+          "endDate": "2026-11-21"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-27T03:10:30.835Z",
+        "outcome": "no_improvement",
+        "window": {
+          "startDate": "2026-11-17",
+          "endDate": "2026-11-23"
+        },
+        "rank": 16,
+        "impressions": 1,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-06T00:10:31.329Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-26",
+          "endDate": "2026-12-02"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-07T00:10:35.967Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-27",
+          "endDate": "2026-12-03"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-08T00:10:32.976Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-28",
+          "endDate": "2026-12-04"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-18T00:10:32.102Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-08",
+          "endDate": "2026-12-14"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-19T00:10:31.669Z",
+        "outcome": "improved",
+        "window": {
+          "startDate": "2026-12-09",
+          "endDate": "2026-12-15"
+        },
+        "rank": 9,
+        "impressions": 1,
+        "clicks": 0
+      }
+    ],
+    "status": "observing",
+    "nextReviewDate": "2026-12-29T00:15:34.456Z"
   }
 ]
