@@ -6842,249 +6842,6 @@
     "nextReviewDate": "2026-11-15T00:16:03.681Z"
   },
   {
-    "keyword": "トイレマット マリメッコ",
-    "targetPath": "/products/8a718b2e",
-    "actions": [
-      {
-        "keyword": "トイレマット マリメッコ",
-        "targetPath": "/products/8a718b2e",
-        "runId": "2026-11-16",
-        "needs": "トイレマットを探す人が色・寸法・単品かセットかを確認し、敷く場所に合うか比較したい。ブランド正規性は未確認であり新規訴求しない。",
-        "gap": "現行公開商品でグリーン/ブルー、40×50cm、マット単品を確認。検索上位に表示された販売元の商品ページとマリメッコ公式は用途・寸法を明示。対象の検索説明文は挨拶・発送案内から始まり、色がなく単品情報が後方にあった。検索順は概算でGoogle実測順位ではない。本日保存済みの登録後28日・完全一致7日GSCはともに1表示・0クリック・平均19位。7日窓は11/6～11/12。ページ全体順位と混同しない。",
-        "done": "対象UUID限定で検索説明文を整理し、グリーン／ブルー、40×50cm、マット単品、フタカバー非付属を先頭に明示。商品写真・設置寸法の確認と既存コメント欄への色・枚数相談を案内。連動するOG/Twitter/Product descriptionも一致。ブランド正規性・素材・レビュー・配送保証は追加していない。ビルド・差分検証成功。本番HTTP200と説明文一致、title/canonical/robots/説明以外のJSON-LD不変、ホームと既存観察13商品メタデータ不変を検証。",
-        "method": "product-specific-green-blue-toilet-mat-search-description",
-        "sources": [
-          "https://www.felikko.com/products/8a718b2e",
-          "https://store.shopping.yahoo.co.jp/carpet-ishibashi/y-fleur-5560.html",
-          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929"
-        ],
-        "deployedAt": "2026-11-16T00:14:42.648Z",
-        "deploymentEvidence": "Commit c82ac52903abb3af691be6761a0d1cad3e1fbbb1 pushed to origin/main; https://github.com/arturirey3-glitch/free-market/actions/runs/43779040596 completed success. Production https://www.felikko.com/products/8a718b2e returned HTTP200 with exact new meta/OG/Twitter/Product descriptions. Title, canonical, robots and all other JSON-LD unchanged; homepage and 13 observing product metadata unchanged. deployedAt is successful production verification time.",
-        "date": "2026-11-16",
-        "rankAtAction": 19,
-        "baseline": {
-          "keyword": "トイレマット マリメッコ",
-          "targetPath": "/products/8a718b2e",
-          "rank": 19,
-          "impressions": 1,
-          "clicks": 0,
-          "ctr": 0,
-          "scope": {
-            "siteUrl": "sc-domain:felikko.com",
-            "targetOrigin": "https://www.felikko.com",
-            "country": null,
-            "device": null,
-            "type": "web"
-          },
-          "startDate": "2026-11-06",
-          "endDate": "2026-11-12"
-        }
-      }
-    ],
-    "reviews": [
-      {
-        "reviewedAt": "2026-11-24T00:10:29.498Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-14",
-          "endDate": "2026-11-20"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-25T00:10:32.132Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-15",
-          "endDate": "2026-11-21"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-27T03:10:30.835Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-17",
-          "endDate": "2026-11-23"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-28T00:10:27.306Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-18",
-          "endDate": "2026-11-24"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-29T00:10:32.356Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-19",
-          "endDate": "2026-11-25"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-11-30T00:10:32.756Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-20",
-          "endDate": "2026-11-26"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-01T00:10:37.521Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-21",
-          "endDate": "2026-11-27"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-02T00:10:32.686Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-22",
-          "endDate": "2026-11-28"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-03T00:10:29.457Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-23",
-          "endDate": "2026-11-29"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-04T00:10:31.382Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-24",
-          "endDate": "2026-11-30"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-06T00:10:31.329Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-26",
-          "endDate": "2026-12-02"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-07T00:10:35.967Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-27",
-          "endDate": "2026-12-03"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-08T00:10:32.976Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-28",
-          "endDate": "2026-12-04"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-18T00:10:32.102Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-08",
-          "endDate": "2026-12-14"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-19T00:10:31.669Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-09",
-          "endDate": "2026-12-15"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-20T00:10:33.494Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-10",
-          "endDate": "2026-12-16"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-21T00:10:40.721Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-11",
-          "endDate": "2026-12-17"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-22T00:10:32.433Z",
-        "outcome": "improved",
-        "window": {
-          "startDate": "2026-12-12",
-          "endDate": "2026-12-18"
-        },
-        "rank": 11,
-        "impressions": 1,
-        "clicks": 0
-      }
-    ],
-    "status": "active",
-    "nextReviewDate": "2026-11-23T00:14:42.648Z"
-  },
-  {
     "keyword": "くりまんじゅう クッションカバー",
     "targetPath": "/products/4dd2d68d",
     "actions": [
@@ -8618,5 +8375,283 @@
     ],
     "status": "observing",
     "nextReviewDate": "2026-12-29T00:15:34.456Z"
+  },
+  {
+    "keyword": "トイレマット マリメッコ",
+    "targetPath": "/products/8a718b2e",
+    "actions": [
+      {
+        "keyword": "トイレマット マリメッコ",
+        "targetPath": "/products/8a718b2e",
+        "runId": "2026-11-16",
+        "needs": "トイレマットを探す人が色・寸法・単品かセットかを確認し、敷く場所に合うか比較したい。ブランド正規性は未確認であり新規訴求しない。",
+        "gap": "現行公開商品でグリーン/ブルー、40×50cm、マット単品を確認。検索上位に表示された販売元の商品ページとマリメッコ公式は用途・寸法を明示。対象の検索説明文は挨拶・発送案内から始まり、色がなく単品情報が後方にあった。検索順は概算でGoogle実測順位ではない。本日保存済みの登録後28日・完全一致7日GSCはともに1表示・0クリック・平均19位。7日窓は11/6～11/12。ページ全体順位と混同しない。",
+        "done": "対象UUID限定で検索説明文を整理し、グリーン／ブルー、40×50cm、マット単品、フタカバー非付属を先頭に明示。商品写真・設置寸法の確認と既存コメント欄への色・枚数相談を案内。連動するOG/Twitter/Product descriptionも一致。ブランド正規性・素材・レビュー・配送保証は追加していない。ビルド・差分検証成功。本番HTTP200と説明文一致、title/canonical/robots/説明以外のJSON-LD不変、ホームと既存観察13商品メタデータ不変を検証。",
+        "method": "product-specific-green-blue-toilet-mat-search-description",
+        "sources": [
+          "https://www.felikko.com/products/8a718b2e",
+          "https://store.shopping.yahoo.co.jp/carpet-ishibashi/y-fleur-5560.html",
+          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929"
+        ],
+        "deployedAt": "2026-11-16T00:14:42.648Z",
+        "deploymentEvidence": "Commit c82ac52903abb3af691be6761a0d1cad3e1fbbb1 pushed to origin/main; https://github.com/arturirey3-glitch/free-market/actions/runs/43779040596 completed success. Production https://www.felikko.com/products/8a718b2e returned HTTP200 with exact new meta/OG/Twitter/Product descriptions. Title, canonical, robots and all other JSON-LD unchanged; homepage and 13 observing product metadata unchanged. deployedAt is successful production verification time.",
+        "date": "2026-11-16",
+        "rankAtAction": 19,
+        "baseline": {
+          "keyword": "トイレマット マリメッコ",
+          "targetPath": "/products/8a718b2e",
+          "rank": 19,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-06",
+          "endDate": "2026-11-12"
+        }
+      },
+      {
+        "keyword": "トイレマット マリメッコ",
+        "targetPath": "/products/8a718b2e",
+        "runId": "2026-12-23",
+        "needs": "トイレマットを探す人が色・寸法・単品かセットかを検索結果で確認し、設置場所に合うか比較したい。",
+        "gap": "2026-12-23のWeb検索上位に表示された販売者ISHIBASHIの楽天・Yahoo商品ページは55×60cmを見出しに明示し、メーカー公式Unikkoマットも実寸と用途を提示。検索順は概算でGSC順位ではない。対象公開商品の本文に40センチ×50センチ・マットのみとあるが、検索タイトルは『マリメッコ・トイレマット グリーン/ブルー』で寸法・単品情報がなかった。既存検索説明文は既に明確なため、タイトルで補う。別商品の属性・ブランド正規性・レビューは転用しない。本日保存済み28日窓11/22～12/19と完全一致7日窓12/13～12/19はともに平均11位・1表示・0クリック。",
+        "done": "対象UUID限定で検索タイトルを『マリメッコ トイレマット グリーン／ブルー 40×50cm｜マット単品・フタカバーなし | felikko』へ変更。連動するOG/Twitterタイトルにも反映。本文の確認済み寸法・単品情報を表示し、ブランド表記は既存商品のものを保持。ビルドとSEO管理12テスト成功。 Production HTTP200 and exact title verified; other metadata, canonical, robots and JSON-LD unchanged; all 19 protected pages metadata/JSON-LD unchanged.",
+        "method": "target-specific-search-title",
+        "sources": [
+          "https://www.felikko.com/products/8a718b2e",
+          "https://store.shopping.yahoo.co.jp/carpet-ishibashi/y-fleur-5560.html",
+          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929"
+        ],
+        "deployedAt": "2026-12-23T00:15:36.790Z",
+        "deploymentEvidence": "Commit 273eb93db6feec69e00e725196b08e79f5e3c8df pushed to origin/main using existing Git authentication. Workflow https://github.com/arturirey3-glitch/free-market/actions/runs/51205988615 completed success. Production https://www.felikko.com/products/8a718b2e HTTP200 and exact new search/OG/Twitter title verified at 2026-12-23T00:15:36.790Z. Other metadata/canonical/robots/JSON-LD unchanged; 19 protected pages metadata/JSON-LD unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-23",
+        "rankAtAction": 11,
+        "baseline": {
+          "keyword": "トイレマット マリメッコ",
+          "targetPath": "/products/8a718b2e",
+          "rank": 11,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-19"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "reviewedAt": "2026-11-24T00:10:29.498Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-14",
+          "endDate": "2026-11-20"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-25T00:10:32.132Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-15",
+          "endDate": "2026-11-21"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-27T03:10:30.835Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-17",
+          "endDate": "2026-11-23"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-28T00:10:27.306Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-18",
+          "endDate": "2026-11-24"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-29T00:10:32.356Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-19",
+          "endDate": "2026-11-25"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-11-30T00:10:32.756Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-20",
+          "endDate": "2026-11-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-01T00:10:37.521Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-21",
+          "endDate": "2026-11-27"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-02T00:10:32.686Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-22",
+          "endDate": "2026-11-28"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-03T00:10:29.457Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-23",
+          "endDate": "2026-11-29"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-04T00:10:31.382Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-24",
+          "endDate": "2026-11-30"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-06T00:10:31.329Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-26",
+          "endDate": "2026-12-02"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-07T00:10:35.967Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-27",
+          "endDate": "2026-12-03"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-08T00:10:32.976Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-28",
+          "endDate": "2026-12-04"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-18T00:10:32.102Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-08",
+          "endDate": "2026-12-14"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-19T00:10:31.669Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-09",
+          "endDate": "2026-12-15"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-20T00:10:33.494Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-10",
+          "endDate": "2026-12-16"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-21T00:10:40.721Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-11",
+          "endDate": "2026-12-17"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-22T00:10:32.433Z",
+        "outcome": "improved",
+        "window": {
+          "startDate": "2026-12-12",
+          "endDate": "2026-12-18"
+        },
+        "rank": 11,
+        "impressions": 1,
+        "clicks": 0
+      }
+    ],
+    "status": "observing",
+    "nextReviewDate": "2026-12-30T00:15:36.790Z"
   }
 ]
