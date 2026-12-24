@@ -7228,150 +7228,6 @@
     "nextReviewDate": "2026-11-25T00:15:22.209Z"
   },
   {
-    "keyword": "ちいかわ トイレカバー",
-    "targetPath": "/products/b54300e0",
-    "actions": [
-      {
-        "keyword": "ちいかわ トイレカバー",
-        "targetPath": "/products/b54300e0",
-        "runId": "2026-11-24",
-        "needs": "ちいかわ柄のトイレ用品を探す人が、カバーの種類・セット内容・各寸法を確認して購入を検討したい。需要の大きさや正規性は推定しない。",
-        "gap": "2026-11-24 GSC28日 query/page: 1表示、0クリック、平均14位。現行出品 https://www.felikko.com/products/b54300e0 はブラック、マット40×50cm、フタカバー35×44cm。検索説明文はスタバ柄で始まりセット寸法が伝わりにくい。検索上位の販売元 https://store.shopping.yahoo.co.jp/ten-ten-store/cikw-phcvr01.html と公式 https://chiikawamarket.jp/collections/information/products/4582662929647 は種類と寸法を明示。別商品の仕様・正規性は転用しない。 検索順位は概略で、Web検索の表示順をGSC実測順位とみなさない。登録時に標準入力の文字コードで疑問符に変換された測定を取得したが、誤履歴を削除せず、正しい完全一致キーワードで再取得済み。正しい7日基準値は11/14〜11/20、1表示、0クリック、平均14位。",
-        "done": "対象商品UUID限定でmeta descriptionと連動するOG/Twitter/Product descriptionを整理。ブラック、マット40×50cm、フタカバー35×44cmを先頭にし、写真・設置寸法の確認と既存コメント欄への相談を案内。別商品の素材・正規性・レビュー・配送保証は追加していない。ビルド、既存SEOテスト12件、差分検査成功。GSC履歴は追記のみ。Description and Product JSON-LD match; title/canonical/robots and other JSON-LD unchanged; all observing/achieved page metadata unchanged.",
-        "method": "target-specific-meta-description",
-        "sources": [
-          "https://www.felikko.com/products/b54300e0",
-          "https://store.shopping.yahoo.co.jp/ten-ten-store/cikw-phcvr01.html",
-          "https://chiikawamarket.jp/collections/information/products/4582662929647"
-        ],
-        "deployedAt": "2026-11-24T00:16:22.564Z",
-        "deploymentEvidence": "Commit e919f40a074fed52ba5c13802bd1bd718118d21f pushed to origin/main through existing Git workflow; production https://www.felikko.com/products/b54300e0 returned HTTP200 with exact new description and Product JSON-LD at 2026-11-24T00:16:22.564Z. Description and Product JSON-LD match; title/canonical/robots and other JSON-LD unchanged; all observing/achieved page metadata unchanged. deployedAt is conservative first verified live time.",
-        "date": "2026-11-24",
-        "rankAtAction": 14,
-        "baseline": {
-          "keyword": "ちいかわ トイレカバー",
-          "targetPath": "/products/b54300e0",
-          "rank": 14,
-          "impressions": 1,
-          "clicks": 0,
-          "ctr": 0,
-          "scope": {
-            "siteUrl": "sc-domain:felikko.com",
-            "targetOrigin": "https://www.felikko.com",
-            "country": null,
-            "device": null,
-            "type": "web"
-          },
-          "startDate": "2026-11-14",
-          "endDate": "2026-11-20"
-        }
-      }
-    ],
-    "reviews": [
-      {
-        "reviewedAt": "2026-12-02T00:10:32.686Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-22",
-          "endDate": "2026-11-28"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-03T00:10:29.457Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-23",
-          "endDate": "2026-11-29"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-04T00:10:31.382Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-24",
-          "endDate": "2026-11-30"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-06T00:10:31.329Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-26",
-          "endDate": "2026-12-02"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-07T00:10:35.967Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-27",
-          "endDate": "2026-12-03"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-08T00:10:32.976Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-11-28",
-          "endDate": "2026-12-04"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-18T00:10:32.102Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-08",
-          "endDate": "2026-12-14"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-19T00:10:31.669Z",
-        "outcome": "insufficient_data",
-        "window": {
-          "startDate": "2026-12-09",
-          "endDate": "2026-12-15"
-        },
-        "rank": null,
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "reviewedAt": "2026-12-20T00:10:33.494Z",
-        "outcome": "no_improvement",
-        "window": {
-          "startDate": "2026-12-10",
-          "endDate": "2026-12-16"
-        },
-        "rank": 18,
-        "impressions": 1,
-        "clicks": 0
-      }
-    ],
-    "status": "active",
-    "nextReviewDate": "2026-12-01T00:16:22.564Z"
-  },
-  {
     "keyword": "40×120 マット",
     "targetPath": "/products/8aef1fee",
     "actions": [
@@ -8818,5 +8674,184 @@
     ],
     "status": "observing",
     "nextReviewDate": "2026-12-30T00:15:36.790Z"
+  },
+  {
+    "keyword": "ちいかわ トイレカバー",
+    "targetPath": "/products/b54300e0",
+    "actions": [
+      {
+        "keyword": "ちいかわ トイレカバー",
+        "targetPath": "/products/b54300e0",
+        "runId": "2026-11-24",
+        "needs": "ちいかわ柄のトイレ用品を探す人が、カバーの種類・セット内容・各寸法を確認して購入を検討したい。需要の大きさや正規性は推定しない。",
+        "gap": "2026-11-24 GSC28日 query/page: 1表示、0クリック、平均14位。現行出品 https://www.felikko.com/products/b54300e0 はブラック、マット40×50cm、フタカバー35×44cm。検索説明文はスタバ柄で始まりセット寸法が伝わりにくい。検索上位の販売元 https://store.shopping.yahoo.co.jp/ten-ten-store/cikw-phcvr01.html と公式 https://chiikawamarket.jp/collections/information/products/4582662929647 は種類と寸法を明示。別商品の仕様・正規性は転用しない。 検索順位は概略で、Web検索の表示順をGSC実測順位とみなさない。登録時に標準入力の文字コードで疑問符に変換された測定を取得したが、誤履歴を削除せず、正しい完全一致キーワードで再取得済み。正しい7日基準値は11/14〜11/20、1表示、0クリック、平均14位。",
+        "done": "対象商品UUID限定でmeta descriptionと連動するOG/Twitter/Product descriptionを整理。ブラック、マット40×50cm、フタカバー35×44cmを先頭にし、写真・設置寸法の確認と既存コメント欄への相談を案内。別商品の素材・正規性・レビュー・配送保証は追加していない。ビルド、既存SEOテスト12件、差分検査成功。GSC履歴は追記のみ。Description and Product JSON-LD match; title/canonical/robots and other JSON-LD unchanged; all observing/achieved page metadata unchanged.",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/b54300e0",
+          "https://store.shopping.yahoo.co.jp/ten-ten-store/cikw-phcvr01.html",
+          "https://chiikawamarket.jp/collections/information/products/4582662929647"
+        ],
+        "deployedAt": "2026-11-24T00:16:22.564Z",
+        "deploymentEvidence": "Commit e919f40a074fed52ba5c13802bd1bd718118d21f pushed to origin/main through existing Git workflow; production https://www.felikko.com/products/b54300e0 returned HTTP200 with exact new description and Product JSON-LD at 2026-11-24T00:16:22.564Z. Description and Product JSON-LD match; title/canonical/robots and other JSON-LD unchanged; all observing/achieved page metadata unchanged. deployedAt is conservative first verified live time.",
+        "date": "2026-11-24",
+        "rankAtAction": 14,
+        "baseline": {
+          "keyword": "ちいかわ トイレカバー",
+          "targetPath": "/products/b54300e0",
+          "rank": 14,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-11-14",
+          "endDate": "2026-11-20"
+        }
+      },
+      {
+        "keyword": "ちいかわ トイレカバー",
+        "targetPath": "/products/b54300e0",
+        "runId": "2026-12-24",
+        "needs": "ちいかわのトイレ用品を探す人が、カバーの種類、マットとのセット内容、設置前の各寸法を確認したい。",
+        "gap": "本日のGSC28日・完全一致7日基準値はともに18位・1表示・0クリック。検索上位の楽天なないろ堂・Yahoo天天ストアはペーパーホルダーカバーと種類を明示し、メルカリ出品もマット寸法をタイトルに表示している。Web検索順は概略でGSC順位とは区別。現行対象出品にはマット40×50cm・フタカバー35×44cmの記載があるが、検索タイトルはchiikawa・トイレカバー&マット ブラックでカバー種類と寸法が不明瞭。出品者の商品説明・既存メタ記載を一次情報として確認。前回の説明文変更は7日比較14位から18位で改善なしのため別手法を選択。",
+        "done": "商品UUID b54300e0-27a7-4ef1-ae84-419e5d33a30f限定で検索タイトルを「ちいかわ トイレカバー＆マット ブラック｜フタカバー35×44cm・マット40×50cm | felikko」に変更。通常OG/Twitterタイトルにも反映。本文、説明文、canonical、robots、URL、JSON-LDは変更なし。素材・正規性・評価などは追加していない。ビルド、既存テスト21件、差分検査成功。本番HTTP200と新タイトル、他メタ・構造化データおよび観察中/達成済み20ページの不変を確認。",
+        "method": "target-specific-search-title",
+        "sources": [
+          "https://www.felikko.com/products/b54300e0",
+          "https://store.shopping.yahoo.co.jp/ten-ten-store/cikw-phcvr01.html",
+          "https://jp.mercari.com/item/m89315951709"
+        ],
+        "deployedAt": "2026-12-24T00:15:04.685Z",
+        "deploymentEvidence": "Commit efce816b79ffc6e01680f4bdec1c4409615aca2a pushed to origin/main; https://github.com/arturirey3-glitch/free-market/actions/runs/51470918152 deployment succeeded. Production https://www.felikko.com/products/b54300e0 HTTP200 and exact new title verified at 2026-12-24T00:15:04.685Z. Search/OG/Twitter title verified; other metadata, canonical, robots and JSON-LD unchanged; observing/achieved pages unchanged. deployedAt is conservative first verified live time.",
+        "date": "2026-12-24",
+        "rankAtAction": 18,
+        "baseline": {
+          "keyword": "ちいかわ トイレカバー",
+          "targetPath": "/products/b54300e0",
+          "rank": 18,
+          "impressions": 1,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-14",
+          "endDate": "2026-12-20"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "reviewedAt": "2026-12-02T00:10:32.686Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-22",
+          "endDate": "2026-11-28"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-03T00:10:29.457Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-23",
+          "endDate": "2026-11-29"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-04T00:10:31.382Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-24",
+          "endDate": "2026-11-30"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-06T00:10:31.329Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-26",
+          "endDate": "2026-12-02"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-07T00:10:35.967Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-27",
+          "endDate": "2026-12-03"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-08T00:10:32.976Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-11-28",
+          "endDate": "2026-12-04"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-18T00:10:32.102Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-08",
+          "endDate": "2026-12-14"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-19T00:10:31.669Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-09",
+          "endDate": "2026-12-15"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-20T00:10:33.494Z",
+        "outcome": "no_improvement",
+        "window": {
+          "startDate": "2026-12-10",
+          "endDate": "2026-12-16"
+        },
+        "rank": 18,
+        "impressions": 1,
+        "clicks": 0
+      }
+    ],
+    "status": "observing",
+    "nextReviewDate": "2026-12-31T00:15:04.685Z"
   }
 ]
