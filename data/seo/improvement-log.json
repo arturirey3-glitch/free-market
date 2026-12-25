@@ -9018,5 +9018,49 @@
     ],
     "status": "observing",
     "nextReviewDate": "2026-12-31T00:15:04.685Z"
+  },
+  {
+    "keyword": "ちいかわ トイレマット",
+    "targetPath": "/products/49361c26",
+    "actions": [
+      {
+        "keyword": "ちいかわ トイレマット",
+        "targetPath": "/products/49361c26",
+        "runId": "2026-12-25",
+        "needs": "ちいかわ柄のトイレマットを探す人が、色・設置寸法・単品かセットかを確認して選びたい。",
+        "gap": "保存済みGSC28日query/page:平均18.5位・4表示・0クリック。登録後再取得した完全一致7日基準値12/15〜12/21は17.5位・2表示・0クリック。現行出品者説明でブラック・40×50cm・マットのみの販売を確認。検索上位の出品者記事noteは色と寸法を説明、メルカリ販売元は55×60cmとペーパーホルダーをタイトルに表示し、ラクマ販売元も異なる寸法と販売内容を明示している。検索順序は概略でGSC順位ではない。対象の現行タイトルchiikawa・トイレマット ブラック 40センチ×50センチにはマット単品の明示がないため、日本語名と既知の色・寸法・単品販売をタイトルで伝える余地がある。他商品の仕様や正規性は転用しない。",
+        "done": "対象UUID 49361c26-a2ab-42aa-ac0c-2be653a3a7fd限定で検索タイトルを「ちいかわ トイレマット ブラック 40×50cm｜マット単品 | felikko」に変更。通常OG/Twitterタイトルにも反映。ビルドと既存テスト21件、差分検査成功。GSC履歴の追記のみを確認。本番HTTP200と新タイトル、他メタ・canonical・robots・JSON-LDおよび観察中/達成済み21ページの不変を確認。",
+        "method": "target-specific-search-title",
+        "sources": [
+          "https://www.felikko.com/products/49361c26",
+          "https://note.com/corazon3/n/n1f871cd265fd",
+          "https://jp.mercari.com/item/m62397416396"
+        ],
+        "deployedAt": "2026-12-25T00:16:43.909Z",
+        "deploymentEvidence": "Commit 7bbac8d3a881c060f42ad799d7fddddaa2868540 pushed to origin/main using existing Git authentication; https://github.com/arturirey3-glitch/free-market/actions/runs/51692348709 completed success. Production https://www.felikko.com/products/49361c26 HTTP200 and exact new title verified at 2026-12-25T00:16:43.909Z. Search/OG/Twitter title verified; other metadata, canonical, robots and JSON-LD unchanged; observing/achieved pages unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-25",
+        "rankAtAction": 17.5,
+        "baseline": {
+          "keyword": "ちいかわ トイレマット",
+          "targetPath": "/products/49361c26",
+          "rank": 17.5,
+          "impressions": 2,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-15",
+          "endDate": "2026-12-21"
+        }
+      }
+    ],
+    "reviews": [],
+    "status": "observing",
+    "nextReviewDate": "2027-01-01T00:16:43.909Z"
   }
 ]
