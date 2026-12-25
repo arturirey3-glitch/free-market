@@ -118,6 +118,7 @@ const showPinkToiletSetMeta = product.id === '734ac705-f8ce-48d4-b72c-13d5feee1b
 const showGreenBlueToiletMatMeta = product.id === '8a718b2e-2324-452b-a222-0c106304af63';
 const showKurimanjuCoverMeta = product.id === '4dd2d68d-f701-4473-aa7c-6a873c0a1b88';
 const showChiikawaToiletSetMeta = product.id === 'b54300e0-27a7-4ef1-ae84-419e5d33a30f';
+const showChiikawaToiletMatTitle = product.id === '49361c26-a2ab-42aa-ac0c-2be653a3a7fd';
 const showBlack120MatMeta = product.id === '8aef1fee-88e2-480f-bf2c-2f0626762200';
 const showBlackZabutonCoverMeta = product.id === '2ba87b5d-2e77-4f6d-8f44-698689634cdb';
 const showGreenPlacematMeta = product.id === '1d15bd1c-7934-4586-9d24-552bc41e2108';
@@ -288,7 +289,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 
 ---
 <BaseLayout
-  title={showChiikawaToiletSetMeta ? 'ちいかわ トイレカバー＆マット ブラック｜フタカバー35×44cm・マット40×50cm | felikko' : showGreenBlueToiletMatMeta ? 'マリメッコ トイレマット グリーン／ブルー 40×50cm｜マット単品・フタカバーなし | felikko' : showBlackToiletMatGuide ? 'マリメッコ トイレマット ブラック 40×50cm｜マット単品・フタカバーなし | felikko' : showGreenPlacematMeta ? 'スタバ ランチョンマット｜グリーン・約30×45cm・食器付属なし | felikko' : showDeadpoolBackpackMeta ? 'デッドプール リュック｜財布付き・高さ約46cm | felikko' : showBlackZabutonCoverMeta ? 'スタバ クッション・座布団カバー ブラック｜約55×59cm・ファスナー付き | felikko' : showBlackRingGuide ? 'スマホリング ブラック｜貼り付け式・スタンド兼用 | felikko' : showGreenToiletMatMeta ? 'トイレマット グリーン 40×50cm｜マット単品 | felikko' : showBlackToiletSetMeta ? 'トイレマット・フタカバーセット ブラック｜40×50cm・35×44cm | felikko' : showBlackKitchenMatMeta ? 'キッチンマット ブラック 60×240cm | felikko' : showBlackEntranceMatMeta ? '玄関マット ブラック 40×60cm｜キッチンにも | felikko' : showBlack120KitchenMatMeta ? 'キッチンマット ブラック 40×120cm｜玄関にも | felikko' : `${product.title} | felikko`}
+  title={showChiikawaToiletMatTitle ? 'ちいかわ トイレマット ブラック 40×50cm｜マット単品 | felikko' : showChiikawaToiletSetMeta ? 'ちいかわ トイレカバー＆マット ブラック｜フタカバー35×44cm・マット40×50cm | felikko' : showGreenBlueToiletMatMeta ? 'マリメッコ トイレマット グリーン／ブルー 40×50cm｜マット単品・フタカバーなし | felikko' : showBlackToiletMatGuide ? 'マリメッコ トイレマット ブラック 40×50cm｜マット単品・フタカバーなし | felikko' : showGreenPlacematMeta ? 'スタバ ランチョンマット｜グリーン・約30×45cm・食器付属なし | felikko' : showDeadpoolBackpackMeta ? 'デッドプール リュック｜財布付き・高さ約46cm | felikko' : showBlackZabutonCoverMeta ? 'スタバ クッション・座布団カバー ブラック｜約55×59cm・ファスナー付き | felikko' : showBlackRingGuide ? 'スマホリング ブラック｜貼り付け式・スタンド兼用 | felikko' : showGreenToiletMatMeta ? 'トイレマット グリーン 40×50cm｜マット単品 | felikko' : showBlackToiletSetMeta ? 'トイレマット・フタカバーセット ブラック｜40×50cm・35×44cm | felikko' : showBlackKitchenMatMeta ? 'キッチンマット ブラック 60×240cm | felikko' : showBlackEntranceMatMeta ? '玄関マット ブラック 40×60cm｜キッチンにも | felikko' : showBlack120KitchenMatMeta ? 'キッチンマット ブラック 40×120cm｜玄関にも | felikko' : `${product.title} | felikko`}
   description={ogDescription}
   ogTitle={cardTitle}
   ogDescription={cardDescription}
