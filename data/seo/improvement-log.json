@@ -9238,5 +9238,49 @@
     "reviews": [],
     "status": "observing",
     "nextReviewDate": "2027-01-01T00:16:43.909Z"
+  },
+  {
+    "keyword": "スターバックス ランチョンマット",
+    "targetPath": "/products/88d9266b",
+    "actions": [
+      {
+        "keyword": "スターバックス ランチョンマット",
+        "targetPath": "/products/88d9266b",
+        "runId": "2026-12-26",
+        "needs": "ランチョンマットを探す人が、柄・寸法・素材・付属品を確認し、テーブルに合うものを比較して選びたい。",
+        "gap": "保存済みGSC28日query/page実測は平均10.5位・2表示・0クリック。対象販売ページの検索用説明文冒頭は挨拶と販促で占められ、付属しない食器など購入判断に必要な情報が切れていた。現行出品者説明は約30×45cm、麻と綿素材、食器非付属を記載。Web検索上位関連3結果（公式カテゴリ、公式ホリデー商品、販売元SAKURA商品）は別商品で、寸法と販売内容が比較に役立つことを確認した。対象の既知の情報だけを要約し、別商品の仕様・正規性・レビューは転用しない。検索順序は概略でGSC順位ではない。登録後編集前に取得した完全一致7日基準値12/16〜22は表示0回・順位不明。",
+        "done": "対象88d9266bに限定してmeta descriptionをステンドグラス柄・約30×45cm・出品者記載の麻と綿素材・食器非付属・色や枚数の相談方法へ変更。既存の共通変数によりOG/Twitter説明とProduct JSON-LD説明にも反映。ビルド、SEO/GA既存テスト13件、追記のみの履歴検証成功。本番HTTP200と正確な説明文、タイトルとその他メタ、説明以外のJSON-LD、観察中/達成済み22ページの不変を確認。",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/88d9266b",
+          "https://menu.starbucks.co.jp/4524785640658?nid=gift_holiday_261120",
+          "https://store.shopping.yahoo.co.jp/ohama-shouten/sb-sakura2026-luncheon.html"
+        ],
+        "deployedAt": "2026-12-26T00:16:09.282Z",
+        "deploymentEvidence": "Commit 728ba5167a9785fbb6d35c1d301183e275369b23 pushed to origin/main using existing Git authentication; https://github.com/arturirey3-glitch/free-market/actions/runs/51869362804 completed success. Production https://www.felikko.com/products/88d9266b HTTP200 and exact description verified at 2026-12-26T00:16:09.282Z. Protected 22 observing/achieved pages unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-26",
+        "rankAtAction": null,
+        "baseline": {
+          "keyword": "スターバックス ランチョンマット",
+          "targetPath": "/products/88d9266b",
+          "rank": null,
+          "impressions": 0,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-16",
+          "endDate": "2026-12-22"
+        }
+      }
+    ],
+    "reviews": [],
+    "status": "observing",
+    "nextReviewDate": "2027-01-02T00:16:09.282Z"
   }
 ]
