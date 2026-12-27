@@ -9469,5 +9469,49 @@
     "reviews": [],
     "status": "observing",
     "nextReviewDate": "2027-01-02T00:16:09.282Z"
+  },
+  {
+    "keyword": "トイレ マット マリメッコ",
+    "targetPath": "/products/3bb82c06",
+    "actions": [
+      {
+        "keyword": "トイレ マット マリメッコ",
+        "targetPath": "/products/3bb82c06",
+        "runId": "2026-12-27",
+        "needs": "トイレマットを探す人が色・設置寸法・フタカバーを含むセット内容を比較して選びたい。",
+        "gap": "保存済みGSC28日query/page実測は平均17位・2表示・0クリック。登録後に取得した完全一致7日基準値12/17〜23も17位・2表示・0クリック。現行販売者ページでブラック×ピンク、マット40×50cm、フタカバー35×44cmを確認。Web検索上位関連の販売者2ページとメーカー公式は寸法と販売内容を提示する一方、対象の検索用説明は挨拶と購入案内から始まり色とセット内容が伝わりにくい。確認済みの商品情報を先頭にまとめる有用な余地がある。検索順は概算でGSC順位ではない。他商品の仕様やブランド正規性は転用しない。",
+        "done": "対象UUID 3bb82c06-8224-4d2e-952d-d9df5a7c6f5d限定でmeta descriptionにブラック×ピンク、マット40×50cm、フタカバー35×44cmのセットを明記。既存共通変数を通じOG/Twitter説明とProduct JSON-LD説明にも反映。ビルド・既存SEO/GAテスト13件・追記のみの履歴検証成功。本番HTTP200と説明文、その他メタ・canonical・robots・説明以外のJSON-LD、および観察中/達成済み23ページの不変を確認。",
+        "method": "target-specific-meta-description",
+        "sources": [
+          "https://www.felikko.com/products/3bb82c06",
+          "https://www.marimekko.jp/shop/marimekko/item/view/shop_product_id/21929",
+          "https://item.rakuten.co.jp/carpet-ishibashi/y-fleur-5560/"
+        ],
+        "deployedAt": "2026-12-27T00:16:35.561Z",
+        "deploymentEvidence": "Commit fd510771eed638d707b786618c5f9fba1a390046 pushed to origin/main using existing Git authentication; https://github.com/arturirey3-glitch/free-market/actions/runs/52030075154 completed success. Production https://www.felikko.com/products/3bb82c06 HTTP200 and exact description verified at 2026-12-27T00:16:35.561Z. Other metadata, canonical, robots, JSON-LD except descriptions and 23 observing/achieved pages unchanged. deployedAt is conservative first fully verified live time.",
+        "date": "2026-12-27",
+        "rankAtAction": 17,
+        "baseline": {
+          "keyword": "トイレ マット マリメッコ",
+          "targetPath": "/products/3bb82c06",
+          "rank": 17,
+          "impressions": 2,
+          "clicks": 0,
+          "ctr": 0,
+          "scope": {
+            "siteUrl": "sc-domain:felikko.com",
+            "targetOrigin": "https://www.felikko.com",
+            "country": null,
+            "device": null,
+            "type": "web"
+          },
+          "startDate": "2026-12-17",
+          "endDate": "2026-12-23"
+        }
+      }
+    ],
+    "reviews": [],
+    "status": "observing",
+    "nextReviewDate": "2027-01-03T00:16:35.561Z"
   }
 ]
