@@ -125,6 +125,7 @@ const showGreenPlacematMeta = product.id === '1d15bd1c-7934-4586-9d24-552bc41e21
 const showDeadpoolBackpackMeta = product.id.slice(0, 8) === '8801b02e';
 const showStainedGlassPlacematMeta = product.id.slice(0, 8) === '88d9266b';
 const showBlackPinkToiletSetMeta = product.id === '3bb82c06-8224-4d2e-952d-d9df5a7c6f5d';
+const showBeigeOrangeToiletSetMeta = product.id === '510ba7c1-b371-4ea2-9cfc-8951d0712b48';
 const ogDescription = showBlackRingGuide
   ? 'ブラックの貼り付け式スマホリング。指を通してスマートフォンを持つときの補助に、角度を変えて動画視聴用のスタンドにも使えます。取り付け方法・使い方・商品の状態を確認して購入できます。'
   : showBlackToiletMatGuide
@@ -165,6 +166,8 @@ const ogDescription = showBlackRingGuide
   ? 'ステンドグラス柄のランチョンマット、サイズは約30×45cmです。出品者の説明では麻と綿素材。商品写真で柄と色を確認し、テーブルに敷く場所の寸法と合わせてご検討ください。お皿やカップは付属しません。色・枚数については商品へのコメント欄からご相談いただけます。'
   : showBlackPinkToiletSetMeta
   ? 'ブラック×ピンクのトイレマットとフタカバーのセット。マット40×50cm、フタカバー35×44cmです。商品写真と各寸法を確認し、お使いのトイレへの取り付けについては商品へのコメント欄からご相談いただけます。'
+  : showBeigeOrangeToiletSetMeta
+  ? 'ベージュ×オレンジのトイレマットとフタカバーのセット。マット40×50cm、フタカバー35×44cmです。商品写真と各寸法を確認し、お使いのトイレへの取り付けについては商品へのコメント欄からご相談いただけます。'
   : ogBaseDescription.slice(0, 120);
 // note・X・LINE のカード用。¥999 は実際の価格なので変えない。
 // 変えるのは見出しと説明文だけで、検索用の <title> / meta description は
