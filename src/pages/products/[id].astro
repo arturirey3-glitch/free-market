@@ -110,16 +110,11 @@ const showGreenToiletMatMeta = product.id.slice(0, 8) === '5761f720';
 const showBlackToiletSetMeta = product.id === 'a1e0a45b-d0da-4a8e-90ae-f89929198bb4';
 const showBlackKitchenMatMeta = product.id === '3bbc20c9-b6e0-4e5e-8b24-874090b44b71';
 const showBlackEntranceMatMeta = product.id === '514797cd-8ac1-4f0c-bc51-46a662e58f08';
-const showBlack120KitchenMatMeta = product.id === '985af052-2fef-4cc1-a4f6-dbcb682643f8';
 const showBlueZabutonCoverMeta = product.id === 'daa3c3ee-f235-4806-9617-38985ab5bd01';
 const showZipperZabutonCoverMeta = product.id === '7bdafb21-bc2c-485e-9e62-31edcdde0f73';
 const showBeigeToiletSetMeta = product.id === '285c935d-6f14-4a9a-ab4c-8f10fd106aee';
 const showPinkToiletSetMeta = product.id === '734ac705-f8ce-48d4-b72c-13d5feee1bc0';
 const showGreenBlueToiletMatMeta = product.id === '8a718b2e-2324-452b-a222-0c106304af63';
-const showKurimanjuCoverMeta = product.id === '4dd2d68d-f701-4473-aa7c-6a873c0a1b88';
-const showChiikawaToiletSetMeta = product.id === 'b54300e0-27a7-4ef1-ae84-419e5d33a30f';
-const showChiikawaToiletMatTitle = product.id === '49361c26-a2ab-42aa-ac0c-2be653a3a7fd';
-const showBlack120MatMeta = product.id === '8aef1fee-88e2-480f-bf2c-2f0626762200';
 const showBlackZabutonCoverMeta = product.id === '2ba87b5d-2e77-4f6d-8f44-698689634cdb';
 const showGreenPlacematMeta = product.id === '1d15bd1c-7934-4586-9d24-552bc41e2108';
 const showDeadpoolBackpackMeta = product.id.slice(0, 8) === '8801b02e';
@@ -138,8 +133,6 @@ const ogDescription = showBlackRingGuide
   ? 'ブラックのキッチンマット、サイズは60×240cmです。商品写真で柄を確認し、設置場所の寸法と合わせてご検討いただけます。サイズや色についてのご相談は、商品へのコメント欄からお問い合わせください。'
   : showBlackEntranceMatMeta
   ? 'ブラックの玄関・キッチンマット、サイズは40×60cmです。商品写真で柄を確認し、設置場所の寸法と合わせてご検討いただけます。サイズや色については、商品へのコメント欄からお問い合わせください。'
-  : showBlack120KitchenMatMeta
-  ? 'ブラックのキッチン・玄関マット、サイズは40×120cmです。商品写真で柄を確認し、設置場所の寸法と合わせてご検討いただけます。サイズや色については、商品へのコメント欄からお問い合わせください。'
   : showBlueZabutonCoverMeta
   ? 'ブルーの座布団カバー、サイズは約55×59cm、ファスナー付きです。商品写真で柄を確認し、お手持ちの座布団の寸法と合わせてご検討いただけます。サイズや色については、商品へのコメント欄からお問い合わせください。'
   : showZipperZabutonCoverMeta
@@ -150,12 +143,6 @@ const ogDescription = showBlackRingGuide
   ? 'ピンクのトイレマットとフタカバーのセット。マット40×50cm、フタカバー35×44cmです。商品写真と各寸法を確認し、お使いのトイレへの取り付けについては商品へのコメント欄からご相談いただけます。'
   : showGreenBlueToiletMatMeta
   ? 'グリーン／ブルーのトイレマット、40×50cmのマット単品です。フタカバーは付属しません。商品写真と敷く場所の寸法をご確認ください。色・枚数については商品へのコメント欄からご相談いただけます。'
-  : showKurimanjuCoverMeta
-  ? 'くりまんじゅう COFFEE柄のブラックのクッションカバー。サイズは約45×45cm、ファスナー付きです。商品写真で柄を確認し、お手持ちのクッションの寸法と合わせてご検討ください。色・枚数については商品へのコメント欄からご相談いただけます。'
-  : showChiikawaToiletSetMeta
-  ? 'ブラックのトイレマットとフタカバーのセット。マット40×50cm、フタカバー35×44cmです。商品写真で柄と各寸法を確認し、お使いのトイレへの取り付けについては商品へのコメント欄からご相談いただけます。'
-  : showBlack120MatMeta
-  ? '40×120cmのブラックのマット。キッチン・玄関用です。商品写真と敷く場所の寸法を確認してご検討ください。色や枚数については、商品へのコメント欄からご相談いただけます。'
   : showBlackZabutonCoverMeta
   ? 'ブラックのクッション・座布団カバー。サイズは約55×59cm、ファスナー付きです。商品写真で柄を確認し、お手持ちのクッション・座布団の寸法と合わせてご検討ください。色や枚数については、商品へのコメント欄からご相談いただけます。'
   : showGreenPlacematMeta
@@ -298,7 +285,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 
 ---
 <BaseLayout
-  title={showChiikawaToiletMatTitle ? 'ちいかわ トイレマット ブラック 40×50cm｜マット単品 | felikko' : showChiikawaToiletSetMeta ? 'ちいかわ トイレカバー＆マット ブラック｜フタカバー35×44cm・マット40×50cm | felikko' : showGreenBlueToiletMatMeta ? 'マリメッコ トイレマット グリーン／ブルー 40×50cm｜マット単品・フタカバーなし | felikko' : showBlackToiletMatGuide ? 'マリメッコ トイレマット ブラック 40×50cm｜マット単品・フタカバーなし | felikko' : showGreenPlacematMeta ? 'スタバ ランチョンマット｜グリーン・約30×45cm・食器付属なし | felikko' : showDeadpoolBackpackMeta ? 'デッドプール リュック｜財布付き・高さ約46cm | felikko' : showBlackZabutonCoverMeta ? 'スタバ クッション・座布団カバー ブラック｜約55×59cm・ファスナー付き | felikko' : showBlackRingGuide ? 'スマホリング ブラック｜貼り付け式・スタンド兼用 | felikko' : showGreenToiletMatMeta ? 'トイレマット グリーン 40×50cm｜マット単品 | felikko' : showBlackToiletSetMeta ? 'トイレマット・フタカバーセット ブラック｜40×50cm・35×44cm | felikko' : showBlackKitchenMatMeta ? 'キッチンマット ブラック 60×240cm | felikko' : showBlackEntranceMatMeta ? '玄関マット ブラック 40×60cm｜キッチンにも | felikko' : showBlack120KitchenMatMeta ? 'キッチンマット ブラック 40×120cm｜玄関にも | felikko' : `${product.title} | felikko`}
+  title={showGreenBlueToiletMatMeta ? 'マリメッコ トイレマット グリーン／ブルー 40×50cm｜マット単品・フタカバーなし | felikko' : showBlackToiletMatGuide ? 'マリメッコ トイレマット ブラック 40×50cm｜マット単品・フタカバーなし | felikko' : showGreenPlacematMeta ? 'スタバ ランチョンマット｜グリーン・約30×45cm・食器付属なし | felikko' : showDeadpoolBackpackMeta ? 'デッドプール リュック｜財布付き・高さ約46cm | felikko' : showBlackZabutonCoverMeta ? 'スタバ クッション・座布団カバー ブラック｜約55×59cm・ファスナー付き | felikko' : showBlackRingGuide ? 'スマホリング ブラック｜貼り付け式・スタンド兼用 | felikko' : showGreenToiletMatMeta ? 'トイレマット グリーン 40×50cm｜マット単品 | felikko' : showBlackToiletSetMeta ? 'トイレマット・フタカバーセット ブラック｜40×50cm・35×44cm | felikko' : showBlackKitchenMatMeta ? 'キッチンマット ブラック 60×240cm | felikko' : showBlackEntranceMatMeta ? '玄関マット ブラック 40×60cm｜キッチンにも | felikko' : `${product.title} | felikko`}
   description={ogDescription}
   ogTitle={cardTitle}
   ogDescription={cardDescription}
