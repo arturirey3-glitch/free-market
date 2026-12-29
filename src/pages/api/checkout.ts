@@ -5,6 +5,7 @@ import {
   TRIAL_OPEN,
   computeCaptureDueAt, clampTrialDays, clampDeliveryDays, formatJaDate,
 } from '../../lib/trial';
+import { allowCoupon } from '../../lib/coupon';
 
 export const prerender = false;
 
@@ -94,6 +95,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         locale: 'ja',
         phone_number_collection: { enabled: false },
         payment_intent_data: { shipping: s.shippingData },
+        ...(await allowCoupon(stripe, s.shippingData.phone) ? { allow_promotion_codes: true } : {}),
         custom_text: { submit: { message: `お届け先：${s.shipLabel}` } },
         after_expiration: { recovery: { enabled: true } },
         success_url: `${siteUrl}/cart?checkout=success`,
@@ -170,7 +172,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
     }
 
+    // クーポン欄は通常の物販だけ（お試し・月額・デジタルには出さない）
+    const coupon = ownShipping && !trial && !isSubscription && await allowCoupon(stripe, parsedShip.shippingData.phone);
+
     const session = await stripe.checkout.sessions.create({
+      ...(coupon ? { allow_promotion_codes: true } : {}),
       line_items: [{
         price_data: {
           currency: 'jpy',

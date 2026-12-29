@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CouponNote from '../components/CouponNote.astro';
 
 export const prerender = false;
 ---
@@ -22,6 +23,7 @@ export const prerender = false;
           <span>合計（<span id="ct-count">0</span>点・税込・送料込み）</span>
           <strong id="ct-sum">¥0</strong>
         </div>
+        <CouponNote />
         <p id="ct-warn" class="ct-warn hidden"></p>
 
         <h2 class="ct-h2">お届け先情報</h2>
