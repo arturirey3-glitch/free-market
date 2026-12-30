@@ -1006,6 +1006,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -1931,6 +1942,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -2845,6 +2867,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -3648,6 +3681,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -4210,6 +4254,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -4684,6 +4739,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -5147,6 +5213,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -5599,6 +5676,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -6040,6 +6128,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -6470,6 +6569,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -6889,6 +6999,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -7297,6 +7418,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -7694,6 +7826,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -7992,6 +8135,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -8202,6 +8356,17 @@
         "rank": null,
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
       }
     ],
     "status": "observing",
@@ -8355,6 +8520,17 @@
         "window": {
           "startDate": "2026-12-19",
           "endDate": "2026-12-25"
+        },
+        "rank": null,
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
         },
         "rank": null,
         "impressions": 0,
@@ -8607,9 +8783,20 @@
         "rank": 3.25,
         "impressions": 4,
         "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "improved",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": 3.25,
+        "impressions": 4,
+        "clicks": 0
       }
     ],
-    "status": "observing",
+    "status": "active",
     "nextReviewDate": "2026-12-27T00:14:50.738Z"
   },
   {
@@ -9315,6 +9502,17 @@
         },
         "rank": 9,
         "impressions": 1,
+        "clicks": 0
+      },
+      {
+        "reviewedAt": "2026-12-30T00:10:29.623Z",
+        "outcome": "insufficient_data",
+        "window": {
+          "startDate": "2026-12-20",
+          "endDate": "2026-12-26"
+        },
+        "rank": null,
+        "impressions": 0,
         "clicks": 0
       }
     ],
