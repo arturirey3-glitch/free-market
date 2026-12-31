@@ -762,6 +762,13 @@ const jsonLdString = JSON.stringify(jsonLd);
               <a href="#product-comments" class="mt-4 inline-block text-blue-600 underline">取り付けについて商品コメント欄で質問する</a>
             </section>
           )}
+          {showDeadpoolBackpackMeta && (
+            <section class="mb-4 text-sm leading-relaxed" aria-labelledby="deadpool-specs-title">
+              <h2 id="deadpool-specs-title" class="mb-2 font-semibold">デッドプール リュックのサイズ・付属品</h2>
+              <p>出品者記載のサイズは底面約20×36cm・高さ約46cm、重量は0.8kgです。リュックと財布が付属します。</p>
+              <p class="mt-2">素材はポリエステル75％・PU25％。海外製品のため、縫製や糸の始末が荒く、ほつれがある場合があります。商品写真と寸法、仕上がりの注意をご確認ください。</p>
+            </section>
+          )}
           <div id="desc-body" class="whitespace-pre-wrap" style="max-height:360px;overflow:hidden" set:html={descriptionHtml}></div>
           <div id="read-more" class="absolute bottom-0 left-0 right-0 cursor-pointer">
             <div class="h-[60px] bg-gradient-to-b from-transparent via-white/80 to-white"></div>
