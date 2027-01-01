@@ -1,4 +1,5 @@
 ---
+import view3dList from '../../data/view3d.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatJPY, formatRelativeTime } from '../../lib/format';
 import { createSupabaseServer } from '../../lib/supabaseServer';
@@ -69,6 +70,8 @@ try {
 
 if (!product) return Astro.redirect('/products');
 const profile = product.profiles;
+// 3Dで見られる商品。[名前, 裏の写真があるか]（形は public/3d/p/<id>.json、作りは 3d/product3d.js）
+const [name3d, back3d] = (view3dList as unknown as Record<string, [string, boolean]>)[product.id.slice(0, 8)] ?? [];
 const allImages: string[] = galleryImages.length > 0
   ? galleryImages.map((img: any) => img.image_url)
   : product.thumbnail_url ? [product.thumbnail_url] : [];
@@ -351,6 +354,30 @@ const jsonLdString = JSON.stringify(jsonLd);
                   <button id="btn-prev" aria-label="前の画像" class="absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white text-xl leading-none hover:bg-black/60">‹</button>
                   <button id="btn-next" aria-label="次の画像" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white text-xl leading-none hover:bg-black/60">›</button>
                   <div id="img-counter" class="absolute bottom-2 right-2 rounded bg-black/50 px-2 py-0.5 text-xs font-semibold text-white opacity-70">1 / {allImages.length}</div>
+                </>
+              )}
+              {name3d && (
+                <>
+                  <button id="open-3d" type="button" class="absolute bottom-3 left-3 flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-bold text-[#222] shadow-md hover:bg-[#f4f4f4] disabled:opacity-70">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9" /></svg>
+                    <span>3Dで見る</span>
+                  </button>
+                  <div id="box-3d" data-id={product.id.slice(0, 8)} data-auto={String(!isSoldOut)} hidden class="absolute inset-0 z-10 overflow-hidden transition-opacity duration-300 bg-[radial-gradient(circle_at_50%_40%,#ffffff,#f1ebe2)]">
+                    <canvas class="block h-full w-full cursor-grab touch-pan-y active:cursor-grabbing" tabindex="0" role="img" aria-label={`${name3d}の3D。左右の矢印キーで回せます`}></canvas>
+                    <p class="pointer-events-none absolute inset-x-0 top-4 text-center text-xs font-semibold text-[#6b6257]">{name3d === 'クッション' ? '回せます。押すと、へこみます。' : '指やマウスで回せます。'}</p>
+                    <div class="absolute inset-x-3 bottom-3 flex items-center justify-between">
+                      {!back3d && <span></span>}
+                      <div class:list={[back3d ? 'flex' : 'hidden', 'rounded-full bg-white p-1 text-sm font-bold text-[#222] shadow-md']}>
+                        <button type="button" data-side="front" aria-pressed="true" class="h-8 rounded-full px-4 aria-pressed:bg-[#06b838] aria-pressed:text-white">表</button>
+                        <button type="button" data-side="back" aria-pressed="false" class="h-8 rounded-full px-4 aria-pressed:bg-[#06b838] aria-pressed:text-white">裏</button>
+                      </div>
+                      <div class="flex rounded-full bg-white p-1 text-[#222] shadow-md">
+                        <button type="button" data-scale="0.667" aria-label="小さくする" disabled class="h-8 w-9 rounded-full text-xl leading-none hover:bg-[#f4f4f4] disabled:opacity-30">−</button>
+                        <button type="button" data-scale="1.5" aria-label="大きくする" class="h-8 w-9 rounded-full text-xl leading-none hover:bg-[#f4f4f4] disabled:opacity-30">＋</button>
+                      </div>
+                      <button id="close-3d" type="button" class="h-10 rounded-full bg-white px-4 text-sm font-bold text-[#222] shadow-md hover:bg-[#f4f4f4]">写真に戻る</button>
+                    </div>
+                  </div>
                 </>
               )}
             </div>
@@ -1084,6 +1111,73 @@ const jsonLdString = JSON.stringify(jsonLd);
     });
 
     updateUI(0);
+
+    // --- 3D（ページの表示が終わってから読み込む） ---
+    const box3d = document.getElementById('box-3d');
+    const open3dBtn = document.getElementById('open-3d') as HTMLButtonElement | null;
+    if (box3d && open3dBtn) {
+      const label = open3dBtn.querySelector('span')!;
+      const sides = box3d.querySelectorAll<HTMLButtonElement>('[data-side]');
+      const setSide = (s?: string) => sides.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === s)));
+      const [zoomOut, zoomIn] = box3d.querySelectorAll<HTMLButtonElement>('[data-scale]');
+      const setZoom = (canOut: boolean, canIn: boolean) => { zoomOut.disabled = !canOut; zoomIn.disabled = !canIn; box3d.querySelector('p')!.hidden = canOut; };
+      let view: any = null;
+      let want = false; // 読み込み中に写真が押されたら、3Dを出さない
+      [zoomOut, zoomIn].forEach((b) => b.addEventListener('click', () => view?.zoom(Number(b.dataset.scale))));
+      const show3d = async (auto: boolean) => {
+        if (want) return;
+        want = true;
+        if (!auto) label.textContent = '準備中…';
+        box3d.style.opacity = '0';
+        box3d.style.pointerEvents = 'none';
+        box3d.hidden = false;
+        try {
+          const file = '/3d/product3d.js';
+          const { open3d } = await import(/* @vite-ignore */ file);
+          setSide('front');
+          setZoom(false, true);
+          const v = await open3d(box3d, box3d.dataset.id, setZoom);
+          if (!want) { v.close(); fresh(); }
+          else {
+            view = v;
+            box3d.style.opacity = '';
+            box3d.style.pointerEvents = '';
+            thumbs.forEach((t) => { t.style.borderColor = 'transparent'; });
+            if (!auto) box3d.querySelector('canvas')!.focus({ preventScroll: true });
+          }
+          label.textContent = '3Dで見る';
+        } catch (e) {
+          console.error(e);
+          want = false;
+          box3d.hidden = true;
+          if (!auto) label.textContent = '3Dを表示できません';
+        }
+      };
+      const fresh = () => { const c = box3d.querySelector('canvas')!; c.replaceWith(c.cloneNode()); if (!want) box3d.hidden = true; };
+      const hide3d = () => {
+        want = false;
+        box3d.hidden = true;
+        if (!view) return;
+        view.close();
+        view = null;
+        fresh();
+        updateUI(current);
+      };
+      open3dBtn.addEventListener('click', () => show3d(false));
+      // 下の写真を押したら、その写真に戻る
+      thumbs.forEach((t) => t.addEventListener('click', hide3d));
+      // 商品を開いたら、最初から3Dで見せる（ページの表示が終わってから読む）
+      if (box3d.dataset.auto === 'true' && !(navigator as any).connection?.saveData) {
+        if (document.readyState === 'complete') show3d(true);
+        else window.addEventListener('load', () => show3d(true), { once: true });
+      }
+      sides.forEach((b) => b.addEventListener('click', () => { setSide(b.dataset.side); view?.turn(b.dataset.side === 'back'); }));
+      box3d.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.getElementById('close-3d')?.click();
+        else if ((e.target as HTMLElement).tagName === 'CANVAS' && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); view?.step(e.key === 'ArrowRight' ? 0.5 : -0.5); }
+      });
+      document.getElementById('close-3d')?.addEventListener('click', () => { hide3d(); open3dBtn.focus(); });
+    }
 
     // --- Lightbox ---
     const lightbox = document.getElementById('lightbox') as HTMLElement;
