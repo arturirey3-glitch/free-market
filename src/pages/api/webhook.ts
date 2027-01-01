@@ -80,7 +80,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 </p>
 </td></tr>
 <tr><td style="background:#f5f5f5;padding:20px 32px;text-align:center;border-top:1px solid #eee;">
-  <p style="margin:0;font-size:11px;color:#aaa;">© 2026 felikko　|　<a href="https://www.felikko.com" style="color:#aaa;text-decoration:none;">felikko.com</a></p>
+  <p style="margin:0;font-size:11px;color:#aaa;">© ${new Date().getFullYear()} felikko　|　<a href="https://www.felikko.com" style="color:#aaa;text-decoration:none;">felikko.com</a></p>
 </td></tr>
 </table></td></tr></table></body></html>`;
 
