@@ -13,7 +13,9 @@ function along(p, t, axis) { // axis の向きに t だけ進んだ所の点
 function uvAt(f, u, v) { // 4つの辺から中の点を決める（v は上が0）
   const T = along(f.top, u, 0), B = along(f.bottom, u, 0), L = along(f.left, v, 1), R = along(f.right, v, 1);
   const a = f.top[0], b = f.top[f.top.length - 1], c = f.bottom[0], d = f.bottom[f.bottom.length - 1];
-  const q = i => mix(T[i], B[i], v) + mix(L[i], R[i], u) - mix(mix(a[i], b[i], u), mix(c[i], d[i], u), v);
+  // ふちの曲がりは、ふちの近くだけに効かせる（中の丸いロゴをゆがませない）
+  const e = (x, n) => x ** 3 * n, q = i => mix(mix(a[i], b[i], u), mix(c[i], d[i], u), v)
+    + e(1 - v, T[i] - mix(a[i], b[i], u)) + e(v, B[i] - mix(c[i], d[i], u)) + e(1 - u, L[i] - mix(a[i], c[i], v)) + e(u, R[i] - mix(b[i], d[i], v));
   return [q(0) / f.size[0], 1 - q(1) / f.size[1]];
 }
 function side(f, s) { // s=1 表 / -1 裏
